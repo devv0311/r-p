@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Bodoni_Moda, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { site } from "@/content/site";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/chrome/Header";
@@ -11,18 +11,23 @@ import "./globals.css";
 /**
  * Three voices.
  *
- *  Bodoni Moda  — display. A didone's hairlines read as a film title
- *                 card; the optical-size axis keeps them from breaking
- *                 up at the sizes this page sets them at.
- *  Archivo      — body and UI. A grotesque with enough width to sit
- *                 under a didone without looking borrowed.
+ *  Newsreader   — display. Bodoni was replaced here: a didone's
+ *                 hairlines thin out badly on a dark background and
+ *                 cost real legibility at the mid sizes this page
+ *                 leans on (card titles, the profile lede, the fact
+ *                 ledger). Newsreader keeps the editorial, cinematic
+ *                 register and a genuinely elegant italic, but with
+ *                 sturdier strokes and an optical-size axis tuned for
+ *                 screens.
+ *  Archivo      — body and UI. A quiet grotesque that sits under a
+ *                 serif without competing with it.
  *  JetBrains Mono — data. Metrics, formats, slate lines, labels.
  */
-const bodoni = Bodoni_Moda({
+const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
-  variable: "--font-bodoni",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -88,7 +93,7 @@ export default function RootLayout({
       // The pre-paint script below adds `.js` before hydration, so React
       // must not compare the server and client class lists.
       suppressHydrationWarning
-      className={`${bodoni.variable} ${archivo.variable} ${jetbrains.variable}`}
+      className={`${newsreader.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
       <head>
         {/* Motion serialises its hidden `initial` state into the SSR

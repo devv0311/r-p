@@ -10,7 +10,7 @@
    luxury; sodium light is an architectural one.
 
    Three typographic voices:
-     Bodoni Moda   — display. Didone hairlines = film title card.
+     Newsreader    — display. Editorial serif, readable on dark.
      Archivo       — body/UI. Grotesque workhorse, quiet.
      JetBrains Mono— data. Metrics, formats, specs, indices.
    ============================================================ */
@@ -49,7 +49,7 @@
   --color-err: #e0705a;
 
   /* --- Type --- */
-  --font-display: var(--font-bodoni), "Didot", Georgia, serif;
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
@@ -132,21 +132,24 @@ html.lenis body {
 }
 
 /* --- Display voice ------------------------------------------
-   Bodoni is set tight and large. Its hairlines need optical
-   sizing to survive; never use it below ~1.25rem. */
+   Newsreader. Sturdier than a didone on a dark ground, so it
+   holds at the mid sizes this page actually leans on — card
+   titles, the profile lede, the fact ledger — and not only at
+   headline scale. Set a touch above book weight because light
+   text on near-black optically thins. */
 .display {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
+  font-weight: 420;
+  letter-spacing: -0.014em;
+  line-height: 1.06;
 }
 .display-italic {
   font-family: var(--font-display);
   font-optical-sizing: auto;
   font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 420;
+  letter-spacing: -0.008em;
 }
 
 /* --- Data voice — metrics, formats, indices, labels --- */
@@ -268,8 +271,8 @@ svg {
 .mask {
   display: block;
   overflow: hidden;
-  padding-bottom: 0.08em; /* Bodoni descenders must not clip */
-  margin-bottom: -0.08em;
+  padding-bottom: 0.14em; /* descenders must not clip */
+  margin-bottom: -0.14em;
 }
 
 /* Underline that draws from the left on hover (nav, text links) */

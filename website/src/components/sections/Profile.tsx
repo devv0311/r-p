@@ -27,11 +27,10 @@ export function Profile() {
   const story = (
     <>
       <div className="flex max-w-[54ch] flex-col gap-5">
-        {/* Bodoni's ascenders and descenders are long; at paragraph
-            length it needs far more leading than the display default,
-            and a shorter measure so it stays a statement rather than
-            becoming body copy. */}
-        <p className="display max-w-[30ch] text-pretty text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.5]">
+        {/* A display face at paragraph length still wants more leading
+            than the display default, and a measure short enough that it
+            stays a statement rather than becoming body copy. */}
+        <p className="display max-w-[34ch] text-pretty text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.45]">
           {lede}
         </p>
         {rest.map((paragraph, i) => (

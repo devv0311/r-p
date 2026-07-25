@@ -132,18 +132,30 @@ export function ReelCard({
               sizes="(min-width: 1024px) 460px, (min-width: 768px) 34vw, (min-width: 640px) 46vw, 74vw"
               loading={index < 2 ? "eager" : "lazy"}
               className={cn(
-                "object-cover transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                // The cover art is 2:3 inside a 9:16 frame, so `cover`
+                // cropped the sides and cut the lettering off. `contain`
+                // shows the whole composition and lets the card's own
+                // gradient fill the bands above and below it.
+                "object-contain transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
                 playing ? "opacity-0" : "opacity-100",
               )}
             />
           )}
 
-          {/* Legibility scrims. Sized for the worst case — a bright
-              daylight frame under the caption — because the reel that
-              crossfades in is not a known quantity. */}
+          {/* Legibility scrims, at two strengths.
+              A playing reel is an unknown quantity — it can be a bright
+              daylight frame right behind the caption — so it needs the
+              full scrim. The resting cover is known: dark artwork on
+              the card's own gradient, centred in the frame, with the
+              caption sitting below the art entirely. At full strength
+              the scrim swallowed the lower half of the linework, so at
+              rest it runs much lighter. */}
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[55%]"
+            className={cn(
+              "absolute inset-x-0 bottom-0 h-[55%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              playing ? "opacity-100" : "opacity-45",
+            )}
             style={{
               backgroundImage:
                 "linear-gradient(to top, rgba(7,8,11,0.97) 0%, rgba(7,8,11,0.86) 26%, rgba(7,8,11,0.4) 62%, transparent 100%)",
@@ -151,7 +163,10 @@ export function ReelCard({
           />
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[24%]"
+            className={cn(
+              "absolute inset-x-0 top-0 h-[24%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              playing ? "opacity-100" : "opacity-40",
+            )}
             style={{
               backgroundImage:
                 "linear-gradient(to bottom, rgba(7,8,11,0.75) 0%, rgba(7,8,11,0.25) 55%, transparent 100%)",
@@ -177,11 +192,11 @@ export function ReelCard({
             className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
           />
 
-          {/* Format + play affordance. */}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-4 md:p-5">
-            <span className="data-sm text-[var(--color-bone-soft)]">
-              {item.ratio}
-            </span>
+          {/* Play affordance. The format label that used to sit
+              opposite it is gone — the section's slate line already
+              states 9:16 once, and repeating it on all four frames was
+              noise on top of the artwork. */}
+          <div className="absolute inset-x-0 top-0 flex items-center justify-end p-4 md:p-5">
             <span
               aria-hidden="true"
               className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-line-strong)] bg-[rgba(7,8,11,0.45)] text-[var(--color-bone)] backdrop-blur-sm transition-colors duration-[var(--dur-base)] group-hover:border-[var(--color-sodium)] group-hover:text-[var(--color-sodium-text)]"
