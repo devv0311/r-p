@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { X } from "@phosphor-icons/react/dist/ssr";
+import { ICON_WEIGHT } from "@/components/chrome/SocialIcon";
 import type { ResolvedWorkItem } from "@/lib/assets";
 import { lockScroll } from "@/lib/smooth-scroll";
 
@@ -56,7 +58,7 @@ export function Theater({
       onClick={(event) => {
         if (event.target === dialogRef.current) handleClose();
       }}
-      aria-label={item ? `${item.title} — ${item.developer}` : undefined}
+      aria-label={item ? `${item.title}, ${item.developer}` : undefined}
     >
       {item && (
         <div className="flex h-full flex-col overflow-y-auto px-[var(--gutter)] py-5 md:justify-center">
@@ -71,10 +73,7 @@ export function Theater({
                 className="data flex items-center gap-2.5 py-1 text-[var(--color-bone)]"
               >
                 Close
-                <span aria-hidden="true" className="relative block h-4 w-4">
-                  <span className="absolute left-0 top-1/2 block h-px w-4 rotate-45 bg-current" />
-                  <span className="absolute left-0 top-1/2 block h-px w-4 -rotate-45 bg-current" />
-                </span>
+                <X size={18} weight={ICON_WEIGHT} aria-hidden />
               </button>
             </div>
 

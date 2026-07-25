@@ -2,7 +2,8 @@ import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { Wordmark } from "./Wordmark";
-import { SocialIcon } from "./SocialIcon";
+import { ArrowUp } from "@phosphor-icons/react/dist/ssr";
+import { SocialIcon, ICON_WEIGHT } from "./SocialIcon";
 import { site } from "@/content/site";
 import { resumeHref } from "@/lib/assets";
 
@@ -39,22 +40,12 @@ export function Footer() {
             className="link-draw data group hidden shrink-0 items-center gap-2.5 pb-2 text-[var(--color-bone-soft)] transition-colors duration-[var(--dur-base)] hover:text-[var(--color-bone)] md:inline-flex"
           >
             Back to top
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 16 16"
-              fill="none"
-              aria-hidden="true"
+            <ArrowUp
+              size={14}
+              weight={ICON_WEIGHT}
+              aria-hidden
               className="transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
-            >
-              <path
-                d="M8 13V3M4 7l4-4 4 4"
-                stroke="currentColor"
-                strokeWidth="1.4"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            />
           </a>
         </div>
 

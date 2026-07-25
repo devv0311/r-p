@@ -1,3 +1,5 @@
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ICON_WEIGHT } from "@/components/chrome/SocialIcon";
 import { cn } from "@/lib/cn";
 
 type Props = {
@@ -61,22 +63,12 @@ export function Button({
       />
       <span className="relative">{children}</span>
       {withArrow && (
-        <svg
-          width="15"
-          height="15"
-          viewBox="0 0 16 16"
-          fill="none"
-          aria-hidden="true"
+        <ArrowRight
+          size={15}
+          weight={ICON_WEIGHT}
+          aria-hidden
           className="relative transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-focus-visible:translate-x-1"
-        >
-          <path
-            d="M3 8h9.5M8.75 4.25 12.5 8l-3.75 3.75"
-            stroke="currentColor"
-            strokeWidth="1.3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        />
       )}
     </>
   );

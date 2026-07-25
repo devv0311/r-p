@@ -302,21 +302,6 @@ svg {
   transform: scaleX(1);
 }
 
-/* Scroll cue — a tick travelling down a hairline, like a playhead.
-   Slow and linear; it is a status indicator, not an invitation. */
-@keyframes scroll-tick {
-  0% {
-    transform: translateY(-100%);
-  }
-  55%,
-  100% {
-    transform: translateY(1000%);
-  }
-}
-.scroll-tick {
-  animation: scroll-tick 3.2s var(--ease-inout) infinite;
-}
-
 /* ============================================================
    THEATER — native <dialog>, styled as a projection.
    ============================================================ */

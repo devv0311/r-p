@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
 import { Wordmark } from "./Wordmark";
-import { SocialIcon } from "./SocialIcon";
+import { List, X } from "@phosphor-icons/react/dist/ssr";
+import { SocialIcon, ICON_WEIGHT } from "./SocialIcon";
 import { Container } from "@/components/ui/Container";
 import { CINE, DUR } from "@/components/motion/ease";
 import { lockScroll } from "@/lib/smooth-scroll";
@@ -93,7 +94,10 @@ export function Header() {
           <div
             className={cn(
               "relative flex items-center justify-between gap-6 transition-[padding] duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)]",
-              settled ? "py-3.5 md:py-4" : "py-5 md:py-7",
+              // The masthead carries a 52px mark, so padding is what keeps
+              // the bar under the 80px ceiling: 52 + 2x14 = 80 at rest,
+              // 52 + 2x10 = 72 once it settles.
+              settled ? "py-2 md:py-2.5" : "py-3 md:py-3.5",
             )}
           >
             <Wordmark showHandle={!settled} />
@@ -144,10 +148,7 @@ export function Header() {
               className="data flex items-center gap-2.5 py-1 text-[var(--color-bone)] md:hidden"
             >
               Menu
-              <span aria-hidden="true" className="flex flex-col gap-[3px]">
-                <span className="block h-px w-4 bg-current" />
-                <span className="block h-px w-4 bg-current" />
-              </span>
+              <List size={18} weight={ICON_WEIGHT} aria-hidden />
             </button>
           </div>
         </Container>
@@ -197,10 +198,7 @@ function MobileMenu({
                 className="data flex items-center gap-2.5 py-1 text-[var(--color-bone)]"
               >
                 Close
-                <span aria-hidden="true" className="relative block h-4 w-4">
-                  <span className="absolute left-0 top-1/2 block h-px w-4 rotate-45 bg-current" />
-                  <span className="absolute left-0 top-1/2 block h-px w-4 -rotate-45 bg-current" />
-                </span>
+                <X size={18} weight={ICON_WEIGHT} aria-hidden />
               </button>
             </div>
 

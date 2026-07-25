@@ -8,7 +8,7 @@ export function JsonLd() {
     name: site.name,
     alternateName: site.handle,
     jobTitle: site.role,
-    description: `Cinematic content creator for luxury real estate — property films, personal branding, and short-form storytelling. ${site.proofLine}.`,
+    description: `Cinematic content creator for luxury real estate: property films, personal branding, and short-form storytelling. ${site.proofLine}.`,
     url: site.url,
     sameAs: site.socials.map((s) => s.href),
     knowsAbout: [

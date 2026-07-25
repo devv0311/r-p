@@ -20,7 +20,7 @@ export function Wordmark({
   return (
     <a
       href="#top"
-      aria-label={`${site.name} — home`}
+      aria-label={`${site.name}, home`}
       className={cn("group inline-flex items-center gap-3", className)}
     >
       {logo && (

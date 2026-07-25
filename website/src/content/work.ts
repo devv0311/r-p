@@ -137,7 +137,7 @@ export const workItems: WorkItem[] = [
       {
         label: "Role",
         value:
-          "Led the visual marketing campaign end to end — concept, shoot direction, and final edit.",
+          "Led the visual marketing campaign end to end: concept, shoot direction, and final edit.",
       },
       {
         label: "Content",

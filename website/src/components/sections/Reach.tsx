@@ -63,7 +63,7 @@ export function Reach() {
                 href={metric.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`${metric.value} ${metric.label} — open the source account`}
+                aria-label={`${metric.value} ${metric.label}, open the source account`}
                 className="group block py-9 transition-colors duration-[var(--dur-base)] hover:bg-[var(--color-night)] sm:px-7 md:py-12"
               >
                 {body}
@@ -80,14 +80,13 @@ export function Reach() {
   return (
     <Section id="reach" label="Reach">
       <SectionHead
-        label="Reach"
         lines={[
           "An audience built",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">
             from zero.
           </em>,
         ]}
-        lead="Not borrowed, not bought. These are public accounts — every figure below that has a source links straight to it, so you can check the number before you read the next sentence."
+        lead="Not borrowed, not bought. These are public accounts. Every figure below that has a source links straight to it, so you can check the number before you read the next sentence."
         className="mb-14 md:mb-20"
       />
 

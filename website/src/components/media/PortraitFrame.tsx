@@ -55,7 +55,7 @@ export function PortraitFrame({ src }: { src: string }) {
 
       <figcaption className="absolute inset-x-0 bottom-0 flex items-baseline justify-between gap-4 p-4 md:p-5">
         <span className="data-sm text-[var(--color-bone)]">
-          {site.name} — {site.handle}
+          {site.name}, {site.handle}
         </span>
         <span className="data-sm hidden text-[var(--color-bone-soft)] sm:block">
           Gurugram → Dubai

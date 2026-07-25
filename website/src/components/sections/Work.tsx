@@ -18,14 +18,13 @@ export function Work() {
     <Section id="work" label="Selected work" bleed>
       <Container>
         <SectionHead
-          label="Selected work"
           lines={[
             "Property, cut",
             <em key="l2" className="display-italic text-[var(--color-sodium-text)]">
               like cinema.
             </em>,
           ]}
-          lead="Campaigns produced end to end for premium developers — concept and shoot direction through to the final grade. Every one of them is authored vertical, for the feed it was made to live in."
+          lead="Campaigns produced end to end for premium developers: concept and shoot direction through to the final grade. Every one is authored vertical, for the feed it was made to live in."
         />
       </Container>
 

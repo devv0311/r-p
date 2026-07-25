@@ -87,9 +87,6 @@ export function Strip({ items }: { items: ResolvedWorkItem[] }) {
               </div>
             ))}
           </div>
-          <p className="data-sm mt-5 px-[var(--gutter)] text-[var(--color-bone-mute)]">
-            Swipe · {items.length} campaigns
-          </p>
         </>
       )}
 
@@ -175,9 +172,6 @@ function PinnedStrip({
               {items.length} campaigns,
               <br />
               <em className="display-italic">{developers} developers.</em>
-            </p>
-            <p className="data-sm mt-7 text-[var(--color-bone-mute)]">
-              Keep scrolling →
             </p>
           </div>
 

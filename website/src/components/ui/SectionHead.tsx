@@ -3,21 +3,25 @@ import { Reveal } from "@/components/motion/Reveal";
 import { cn } from "@/lib/cn";
 
 /**
- * Section masthead: a rule, the section name, then the title.
+ * Section masthead: a hairline, then the title.
  *
- * There used to be a right-hand "slate line" carrying a spec for each
- * section ("4 campaigns · 3 developers · 9:16"). It was cut — stating
- * the count of everything on the page read as inventory, and it made
- * the eye stop before it reached the heading.
+ * Two devices were cut from this component. First the right-hand spec
+ * line ("4 campaigns · 3 developers · 9:16") — counting everything on
+ * the page read as inventory. Then the small uppercase section label
+ * that sat above every heading.
+ *
+ * The label went because an eyebrow over every single section is the
+ * clearest tell of a templated page: it produces the same rhythm five
+ * times and makes the eye stop before it reaches the actual headline.
+ * These headings already name their own section ("An audience built
+ * from zero" is unmistakably the reach section), and the nav labels
+ * them a second time. The hairline alone is enough structure.
  */
 export function SectionHead({
-  label,
   lines,
   lead,
   className,
 }: {
-  /** Section name, in the data voice. */
-  label: string;
   /** Authored heading lines (film-title rise). */
   lines: React.ReactNode[];
   lead?: React.ReactNode;
@@ -25,10 +29,8 @@ export function SectionHead({
 }) {
   return (
     <header className={cn("relative", className)}>
-      <Reveal y={16} className="mb-8 md:mb-10">
-        <div className="border-t border-[var(--color-line)] pt-4">
-          <span className="data text-[var(--color-sodium-text)]">{label}</span>
-        </div>
+      <Reveal y={16} className="mb-9 md:mb-11">
+        <div className="border-t border-[var(--color-line)]" />
       </Reveal>
 
       <MaskLines

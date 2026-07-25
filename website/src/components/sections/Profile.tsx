@@ -62,7 +62,6 @@ export function Profile() {
   return (
     <Section id="profile" label="Profile">
       <SectionHead
-        label="Profile"
         lines={["From real estate", "floors to the lens."]}
         className="mb-14 md:mb-20"
       />

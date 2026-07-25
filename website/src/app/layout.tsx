@@ -48,10 +48,10 @@ const SITE_URL = site.url; // env-driven (NEXT_PUBLIC_SITE_URL)
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description: `${site.name} — cinematic content for luxury real estate. Property films, personal branding, and short-form storytelling that builds audiences and drives enquiries. ${site.proofLine}.`,
+  description: `${site.name}, cinematic content for luxury real estate. Property films, personal branding, and short-form storytelling that builds audiences and drives enquiries. ${site.proofLine}.`,
   applicationName: site.name,
   authors: [{ name: site.name }],
   creator: site.name,
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: `${site.positioning} ${site.proofLine}.`,
     siteName: site.name,
     url: SITE_URL,
@@ -73,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: `${site.positioning} ${site.proofLine}.`,
   },
   robots: { index: true, follow: true },

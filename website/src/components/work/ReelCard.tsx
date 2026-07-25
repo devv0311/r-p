@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
+import { Play } from "@phosphor-icons/react/dist/ssr";
 import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
 import type { ResolvedWorkItem } from "@/lib/assets";
 import { CINE, DUR } from "@/components/motion/ease";
@@ -83,7 +84,7 @@ export function ReelCard({
         onPointerLeave={deactivate}
         onFocus={activate}
         onBlur={deactivate}
-        aria-label={`${item.title} for ${item.developer} — open film and campaign detail`}
+        aria-label={`${item.title} for ${item.developer}, open film and campaign detail`}
         className={cn(
           "group block text-left",
           // 38.25svh is exactly 9:16 of 68svh — the frame fills the
@@ -206,9 +207,7 @@ export function ReelCard({
               aria-hidden="true"
               className="inline-flex h-8 w-8 items-center justify-center rounded-[var(--radius-pill)] border border-[var(--color-line-strong)] bg-[rgba(7,8,11,0.45)] text-[var(--color-bone)] backdrop-blur-sm transition-colors duration-[var(--dur-base)] group-hover:border-[var(--color-sodium)] group-hover:text-[var(--color-sodium-text)]"
             >
-              <svg width="10" height="12" viewBox="0 0 10 12" fill="none">
-                <path d="M1 1.2 9 6l-8 4.8V1.2Z" fill="currentColor" />
-              </svg>
+              <Play size={12} weight="fill" aria-hidden />
             </span>
           </div>
         </div>

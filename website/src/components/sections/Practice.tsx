@@ -18,14 +18,13 @@ export function Practice() {
   return (
     <Section id="practice" label="Practice">
       <SectionHead
-        label="Practice"
         lines={[
           "Five disciplines,",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">
             one system.
           </em>,
         ]}
-        lead="Shot, cut, graded and published by the same person — which is why the film and the feed never look like they came from different teams."
+        lead="Shot, cut, graded and published by the same person, which is why the film and the feed never look like they came from different teams."
         className="mb-14 md:mb-20"
       />
 

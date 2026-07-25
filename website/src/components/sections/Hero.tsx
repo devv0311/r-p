@@ -9,10 +9,15 @@ import { site } from "@/content/site";
 /**
  * The opening title.
  *
- * Built as a film's lower third: the reel runs full-bleed, the
- * statement sits low against it, and the verified audience closes the
- * frame as a ledger — who he is, why he's different, and the proof,
- * before a single scroll.
+ * Built as a film's lower third: the reel runs full-bleed and the
+ * statement sits low against it.
+ *
+ * Four elements, no more: role line, headline, one sentence, two
+ * buttons. The audience ledger used to close the frame here, but a
+ * proof strip inside the hero is still clutter inside the hero, and it
+ * pushed the opening past the point where a single moment reads as a
+ * single moment. It now opens the page directly underneath, where it
+ * does the same job without crowding the title.
  *
  * The load sequence is staged but starts early (0.25s → 1.0s):
  * holding the title off-screen any longer makes the page's own
@@ -21,17 +26,16 @@ import { site } from "@/content/site";
  */
 export function Hero() {
   const film = heroVideo();
-  const headline = site.metrics.filter((m) => !m.reachOnly);
 
   return (
     <section
       id="top"
       aria-label="Introduction"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-28"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-24"
     >
       <HeroFilm src={film} />
 
-      <Container className="flex flex-1 flex-col justify-end pb-7 md:pb-10">
+      <Container className="flex flex-1 flex-col justify-end pb-16 md:pb-24">
         {/* Slate line — role, then route. Both are facts. */}
         <Reveal
           trigger="load"
@@ -92,41 +96,6 @@ export function Hero() {
         </Reveal>
       </Container>
 
-      {/* Ledger — verified audience, stated flat. No cards and no
-          icons: a number and what it is, the way a broadcast
-          lower-third carries it. */}
-      <Container className="pb-6 md:pb-8">
-        <Reveal
-          trigger="load"
-          delay={1}
-          y={16}
-          className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-[var(--color-line)] pt-5"
-        >
-          <dl className="flex w-full flex-col divide-y divide-[var(--color-line)] sm:w-auto sm:flex-row sm:gap-x-12 sm:divide-y-0 md:gap-x-16">
-            {headline.map((metric) => (
-              <div
-                key={metric.label}
-                className="flex items-baseline justify-between gap-6 py-3 sm:block sm:py-0"
-              >
-                <dt className="data sm:mb-2">{metric.label}</dt>
-                <dd className="display tnum text-[1.5rem] leading-none sm:text-[clamp(1.75rem,2.6vw,2.375rem)]">
-                  {metric.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="hidden items-center gap-3 pb-1 md:flex">
-            <span className="data-sm text-[var(--color-bone-mute)]">Scroll</span>
-            <span
-              aria-hidden="true"
-              className="block h-10 w-px overflow-hidden bg-[var(--color-line-strong)]"
-            >
-              <span className="scroll-tick block h-3 w-px bg-[var(--color-sodium)]" />
-            </span>
-          </div>
-        </Reveal>
-      </Container>
     </section>
   );
 }

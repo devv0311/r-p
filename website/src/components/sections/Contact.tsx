@@ -51,7 +51,6 @@ export function Contact() {
   return (
     <Section id="contact" label="Contact">
       <SectionHead
-        label="Contact"
         lines={[
           "Start the",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">
