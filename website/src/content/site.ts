@@ -47,7 +47,7 @@ export const site = {
   positioning: "Luxury real estate, made cinematic.",
 
   // Metadata proof-line — exact, verified numbers only.
-  proofLine: "88K YouTube subscribers • 47.7K Instagram followers",
+  proofLine: "88K YouTube subscribers • 47.3K Instagram followers",
 
   // Relocation — surfaced in About/Contact/Footer only. Never the identity.
   availability: {
@@ -122,16 +122,16 @@ export const site = {
       href: "https://www.youtube.com/@RahulJakharVlogs",
     },
     {
-      value: "47.7K",
+      value: "47.3K",
       label: "Instagram followers",
       href: "https://www.instagram.com/rahuljakhar09/",
     },
-    { value: "1.6M+", label: "Monthly reach" },
+    { value: "2.1M+", label: "Monthly reach" },
     {
-      value: "700K+",
+      value: "1.3M+",
       label: "Real estate page reach",
       href: "https://www.instagram.com/realtybyrahul/",
-      sub: "950+ followers · account started 3 months ago",
+      sub: "1k+ followers · account started 3 months ago",
       reachOnly: true,
     },
   ] satisfies Metric[],

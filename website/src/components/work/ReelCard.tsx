@@ -121,25 +121,30 @@ export function ReelCard({
             />
           )}
 
-          {/* The cover, on top — dissolves away. */}
+          {/* The cover, on top — dissolves away.
+              It sits in an inset box rather than filling the frame: the
+              art is 2:3 inside a 9:16 card, so `contain` alone already
+              letterboxes it, and pulling the edges in further gives the
+              composition room to breathe and keeps it clear of the
+              caption. The box, not the image, carries the fade. */}
           {item.coverUrl && (
-            <Image
-              src={item.coverUrl}
-              alt=""
-              fill
-              // The strip sizes from viewport height, which `sizes`
-              // can't express — 460px covers a 1200px-tall screen.
-              sizes="(min-width: 1024px) 460px, (min-width: 768px) 34vw, (min-width: 640px) 46vw, 74vw"
-              loading={index < 2 ? "eager" : "lazy"}
+            <div
               className={cn(
-                // The cover art is 2:3 inside a 9:16 frame, so `cover`
-                // cropped the sides and cut the lettering off. `contain`
-                // shows the whole composition and lets the card's own
-                // gradient fill the bands above and below it.
-                "object-contain transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "absolute inset-x-[12%] bottom-[22%] top-[9%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
                 playing ? "opacity-0" : "opacity-100",
               )}
-            />
+            >
+              <Image
+                src={item.coverUrl}
+                alt=""
+                fill
+                // The strip sizes from viewport height, which `sizes`
+                // can't express — 340px covers a 1200px-tall screen.
+                sizes="(min-width: 1024px) 340px, (min-width: 768px) 26vw, (min-width: 640px) 35vw, 56vw"
+                loading={index < 2 ? "eager" : "lazy"}
+                className="object-contain"
+              />
+            </div>
           )}
 
           {/* Legibility scrims, at two strengths.

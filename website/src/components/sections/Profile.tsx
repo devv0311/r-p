@@ -63,7 +63,6 @@ export function Profile() {
     <Section id="profile" label="Profile">
       <SectionHead
         label="Profile"
-        slate="Gurugram → Dubai"
         lines={["From real estate", "floors to the lens."]}
         className="mb-14 md:mb-20"
       />

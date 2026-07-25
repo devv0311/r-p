@@ -19,7 +19,6 @@ import { cn } from "@/lib/cn";
 export function Reach() {
   const reel = reachVideo();
   const poster = reachPoster();
-  const sourced = site.metrics.filter((m) => m.href).length;
 
   const ledger = (
     <dl className="grid grid-cols-1 border-t border-[var(--color-line)] sm:grid-cols-2">
@@ -82,7 +81,6 @@ export function Reach() {
     <Section id="reach" label="Reach">
       <SectionHead
         label="Reach"
-        slate={`${site.metrics.length} figures · ${sourced} linked to source`}
         lines={[
           "An audience built",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">
@@ -98,7 +96,13 @@ export function Reach() {
           {/* Numbers first in source order — a screen reader should
               reach the proof before the atmosphere. */}
           <div className="lg:order-1">{ledger}</div>
-          <Reveal delay={0.1} className="order-first lg:order-2">
+          {/* The reel rides up into the lead's whitespace on wide
+              screens, so it sits against the copy rather than starting
+              level with the first row of numbers. */}
+          <Reveal
+            delay={0.1}
+            className="order-first lg:order-2 lg:-mt-40 xl:-mt-52"
+          >
             <ReachReel src={reel} poster={poster} caption={site.handle} />
           </Reveal>
         </div>

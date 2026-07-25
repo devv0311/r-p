@@ -19,7 +19,6 @@ export function Practice() {
     <Section id="practice" label="Practice">
       <SectionHead
         label="Practice"
-        slate={`${services.length} disciplines`}
         lines={[
           "Five disciplines,",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">

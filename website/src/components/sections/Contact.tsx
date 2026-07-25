@@ -52,7 +52,6 @@ export function Contact() {
     <Section id="contact" label="Contact">
       <SectionHead
         label="Contact"
-        slate={`${channels.length} channels`}
         lines={[
           "Start the",
           <em key="l2" className="display-italic text-[var(--color-sodium-text)]">

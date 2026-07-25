@@ -27,10 +27,10 @@ export function Wordmark({
         <Image
           src={logo}
           alt=""
-          width={34}
-          height={34}
+          width={56}
+          height={56}
           priority
-          className="h-[30px] w-[30px] rounded-[var(--radius-sm)] object-contain opacity-90 transition-opacity duration-[var(--dur-base)] group-hover:opacity-100 md:h-[34px] md:w-[34px]"
+          className="h-[42px] w-[42px] rounded-[var(--radius-sm)] object-contain opacity-90 transition-opacity duration-[var(--dur-base)] group-hover:opacity-100 md:h-[52px] md:w-[52px]"
         />
       )}
       <span className="flex flex-col leading-none">

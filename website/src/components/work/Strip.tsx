@@ -13,6 +13,13 @@ const LEADER_W = "clamp(260px, 26vw, 420px)";
 const CARD_W = "38.25svh";
 /** gap-6 */
 const GAP = "1.5rem";
+/**
+ * Dwell at the end of the travel. Without it the section unpinned on
+ * the exact frame the last card finished arriving, so the page lurched
+ * onward the moment you'd seen it. This is extra scroll distance during
+ * which the strip holds still, fully revealed, before releasing.
+ */
+const HOLD = "55vh";
 
 type CardRenderer = (
   item: ResolvedWorkItem,
@@ -134,7 +141,9 @@ function PinnedStrip({
       style={
         {
           "--strip-travel": travel,
-          height: "calc(100svh + var(--strip-travel))",
+          "--strip-hold": HOLD,
+          // The section is taller than the travel by exactly the hold.
+          height: "calc(100svh + var(--strip-travel) + var(--strip-hold))",
         } as React.CSSProperties
       }
       className="relative"
@@ -144,8 +153,12 @@ function PinnedStrip({
           style={
             {
               "--strip-p": progressUnit,
+              // Progress now spans travel + hold, so the transform is
+              // clamped to the travel with min(). The strip reaches the
+              // last card, then simply stops while the remaining scroll
+              // is spent — still pinned, nothing moving.
               transform:
-                "translate3d(calc(var(--strip-travel) * -1 * var(--strip-p)), 0, 0)",
+                "translate3d(calc(-1 * min(var(--strip-travel), var(--strip-p) * (var(--strip-travel) + var(--strip-hold)))), 0, 0)",
             } as React.CSSProperties
           }
           className="flex w-max items-center gap-6 px-[var(--gutter)] will-change-transform"
@@ -162,9 +175,6 @@ function PinnedStrip({
               {items.length} campaigns,
               <br />
               <em className="display-italic">{developers} developers.</em>
-            </p>
-            <p className="mt-5 text-[0.9375rem] leading-[1.7] text-[var(--color-bone-soft)]">
-              Every one authored 9:16 — shot, cut and graded in-house.
             </p>
             <p className="data-sm mt-7 text-[var(--color-bone-mute)]">
               Keep scrolling →

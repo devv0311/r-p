@@ -16,8 +16,8 @@
    ============================================================ */
 @theme {
   /* --- Surface (cool, never neutral black) --- */
-  --color-void: #07080b;
-  --color-night: #0c0e14;
+  --color-void: #08080a;
+  --color-night: #101012;
   --color-slate: #141822;
   --color-slate-2: #1c2130;
 
@@ -229,8 +229,13 @@ svg {
   background-size: 200px 200px;
 }
 
-/* The horizon: a single low dusk-blue wash so the page never
-   reads as flat black. Fixed, so it behaves like sky. */
+/* The room light.
+   This replaced a dusk-blue wash that gave the whole page a navy
+   cast. The lighting is now neutral — a soft charcoal falloff top
+   to bottom — lifted only by a very low, very wide sodium glow at
+   the floor, the same warm light the hero is graded around. Fixed,
+   so the page moves through one consistent lighting setup instead
+   of carrying a gradient with it. */
 .horizon {
   pointer-events: none;
   position: fixed;
@@ -238,15 +243,16 @@ svg {
   z-index: 0;
   background:
     radial-gradient(
-      120% 60% at 50% 100%,
-      rgba(46, 61, 92, 0.28),
+      100% 50% at 50% 106%,
+      rgba(240, 185, 104, 0.075),
       transparent 62%
     ),
     radial-gradient(
-      80% 50% at 85% 0%,
-      rgba(27, 36, 56, 0.5),
+      75% 45% at 88% -8%,
+      rgba(255, 255, 255, 0.04),
       transparent 60%
-    );
+    ),
+    linear-gradient(180deg, #0c0c0e 0%, #0a0a0c 42%, #070708 100%);
 }
 
 /* ============================================================
