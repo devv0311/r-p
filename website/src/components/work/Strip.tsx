@@ -7,8 +7,16 @@ import { Theater } from "./Theater";
 import type { ResolvedWorkItem } from "@/lib/assets";
 import { useMediaQuery, usePrefersReducedMotion } from "@/lib/useMediaQuery";
 
-/** Leader card width — also the first term of the track geometry. */
-const LEADER_W = "clamp(260px, 26vw, 420px)";
+/**
+ * Leader card width, and the first term of the track geometry.
+ *
+ * Its text is inset by a gutter (see `pl` on the card). The strip is
+ * already part-translated by the time the section pins, and that
+ * offset grows with viewport height, so on a tall display the card
+ * box crosses the left edge. The inset means only the empty box goes
+ * off-screen, never the words, at any height.
+ */
+const LEADER_W = "clamp(300px, 30vw, 460px)";
 /** 9:16 of the 68svh frame height. Cards size from height, not width. */
 const CARD_W = "38.25svh";
 /** gap-6 */
@@ -118,12 +126,24 @@ function PinnedStrip({
      measuring the DOM means the section height and the travel distance
      are correct on the very first paint — no ResizeObserver round
      trip, no layout read, and nothing to go stale on resize. */
-  const trackWidth = `calc(${LEADER_W} + (${items.length} * ${CARD_W}) + (${items.length} * ${GAP}) + var(--gutter))`;
+  // Both gutters count. Only the leading one was included before, so
+  // the travel stopped with the last frame flush against the right
+  // edge; the second term is the breathing space after it.
+  const trackWidth = `calc(${LEADER_W} + (${items.length} * ${CARD_W}) + (${items.length} * ${GAP}) + (2 * var(--gutter)))`;
   const travel = `max(0px, calc(${trackWidth} - 100vw))`;
 
   const { scrollYProgress } = useScroll({
+    // Starting at "start start" meant the frames rode all the way up
+    // the viewport dead still, then snapped into sideways motion the
+    // instant they pinned. Beginning slightly earlier overlaps the two,
+    // so the strip is already drifting as it settles.
+    //
+    // 6% is the ceiling, not a taste call: the strip is already
+    // translated by the time it pins, and past roughly 7% that offset
+    // exceeds the leading gutter and starts clipping the left edge of
+    // the leader card.
     target: outerRef,
-    offset: ["start start", "end end"],
+    offset: ["start 6%", "end end"],
   });
   // Unitless 0→1, handed to CSS so the transform can be expressed
   // against the same authored geometry as the height.
@@ -145,7 +165,7 @@ function PinnedStrip({
       }
       className="relative"
     >
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden">
+      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[80px]">
         <motion.div
           style={
             {
@@ -164,7 +184,7 @@ function PinnedStrip({
               guarantees the track is wider than the viewport — with
               only four frames, a wide screen would otherwise fit them
               all and the pin would have nothing to move. */}
-          <div className="w-[clamp(260px,26vw,420px)] shrink-0 pr-4">
+          <div className="w-[clamp(300px,30vw,460px)] shrink-0 pl-[var(--gutter)] pr-4">
             <p className="data mb-5 text-[var(--color-sodium-text)]">
               The strip
             </p>

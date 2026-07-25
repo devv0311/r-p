@@ -128,7 +128,7 @@ export const site = {
     },
     { value: "2.1M+", label: "Monthly reach" },
     {
-      value: "1.3M+",
+      value: "870K+",
       label: "Real estate page reach",
       href: "https://www.instagram.com/realtybyrahul/",
       sub: "1k+ followers · account started 3 months ago",
