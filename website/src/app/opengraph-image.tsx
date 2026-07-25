@@ -5,7 +5,7 @@ export const alt = `${site.name} — ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Dynamic social-share card (docs/technical-architecture.md B5). */
+/** Dynamic social-share card — same blue-hour grade as the site. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -18,8 +18,8 @@ export default function OpengraphImage() {
           justifyContent: "space-between",
           padding: "72px",
           background:
-            "radial-gradient(120% 80% at 18% 92%, rgba(201,162,75,0.20), transparent 58%), radial-gradient(100% 70% at 85% 6%, rgba(46,58,82,0.5), transparent 60%), #0a0a0a",
-          color: "#f4f2ed",
+            "radial-gradient(120% 80% at 8% 95%, rgba(240,185,104,0.22), transparent 58%), radial-gradient(100% 70% at 85% 4%, rgba(27,36,56,0.85), transparent 62%), #07080b",
+          color: "#efebe3",
           fontFamily: "sans-serif",
         }}
       >
@@ -42,7 +42,7 @@ export default function OpengraphImage() {
               fontSize: 24,
               letterSpacing: 4,
               textTransform: "uppercase",
-              color: "#e0bc6a",
+              color: "#f3c77f",
             }}
           >
             {site.role}
@@ -59,7 +59,7 @@ export default function OpengraphImage() {
           >
             {site.positioning}
           </div>
-          <div style={{ display: "flex", fontSize: 30, color: "#a8a6a0" }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#a5a9b4" }}>
             {site.proofLine}
           </div>
         </div>

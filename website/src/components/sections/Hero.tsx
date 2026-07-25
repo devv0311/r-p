@@ -1,107 +1,131 @@
-import { Container } from "@/components/primitives/Container";
-import { Button } from "@/components/primitives/Button";
-import { HeroMedia } from "@/components/media/HeroMedia";
+import { Container } from "@/components/ui/Container";
+import { Button } from "@/components/ui/Button";
+import { Reveal } from "@/components/motion/Reveal";
+import { MaskLines } from "@/components/motion/MaskLines";
+import { HeroFilm } from "@/components/media/HeroFilm";
+import { heroVideo } from "@/lib/assets";
 import { site } from "@/content/site";
 
 /**
- * Hero — the opening title (docs/creative-direction.md, Direction A).
- * The showreel runs at full presence; the statement enters like film
- * titling (CSS keyframes — visible without JS, collapsed under
- * reduced-motion). Verified audience data closes the frame as a quiet
- * ledger. Who / why-different / trust / next, all in the first viewport.
+ * The opening title.
+ *
+ * Built as a film's lower third: the reel runs full-bleed, the
+ * statement sits low against it, and the verified audience closes the
+ * frame as a ledger — who he is, why he's different, and the proof,
+ * before a single scroll.
+ *
+ * The load sequence is staged but starts early (0.25s → 1.0s):
+ * holding the title off-screen any longer makes the page's own
+ * entrance the thing that sets LCP. The page
+ * should feel projected, not painted.
  */
 export function Hero() {
+  const film = heroVideo();
+  const headline = site.metrics.filter((m) => !m.reachOnly);
+
   return (
     <section
-      id="hero"
+      id="top"
       aria-label="Introduction"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden pt-28 md:pt-36"
+      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24 md:pt-28"
     >
-      <HeroMedia />
+      <HeroFilm src={film} />
 
-      {/* Statement — film-title lower third */}
-      <Container className="flex flex-1 flex-col justify-end pb-10 md:pb-14">
-        <p
-          className="kicker fade-rise mb-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-[var(--color-ink)]/90 md:mb-8"
-          style={{ "--rise-delay": "120ms" } as React.CSSProperties}
+      <Container className="flex flex-1 flex-col justify-end pb-7 md:pb-10">
+        {/* Slate line — role, then route. Both are facts. */}
+        <Reveal
+          trigger="load"
+          delay={0.25}
+          y={12}
+          className="mb-6 flex flex-wrap items-center gap-x-4 gap-y-2 md:mb-7"
         >
-          <span>{site.role}</span>
+          <span className="data text-[var(--color-bone)]">{site.role}</span>
           <span
             aria-hidden="true"
-            className="h-px w-10 self-center bg-[var(--color-gold-muted)]"
+            className="h-px w-8 bg-[var(--color-sodium-dim)]"
           />
-          <span className="text-[var(--color-ink-soft)]">Gurugram → Dubai</span>
-        </p>
-
-        <h1 className="serif text-balance text-[clamp(3rem,9vw,7rem)] leading-[1]">
-          <span className="mask-line">
-            <span style={{ "--rise-delay": "180ms" } as React.CSSProperties}>
-              {site.hero.line1}
-            </span>
+          <span className="data text-[var(--color-bone-soft)]">
+            Gurugram → Dubai
           </span>
-          <span className="mask-line">
+        </Reveal>
+
+        <MaskLines
+          as="h1"
+          trigger="load"
+          delay={0.35}
+          stagger={0.1}
+          className="display max-w-[15ch] text-[clamp(2.75rem,8.4vw,7rem)]"
+          lines={[
+            site.hero.line1,
             <em
-              className="serif-italic text-[var(--color-gold-text)]"
-              style={{ "--rise-delay": "300ms" } as React.CSSProperties}
+              key="line2"
+              className="display-italic text-[var(--color-sodium-text)]"
             >
               {site.hero.line2}
-            </em>
-          </span>
-        </h1>
+            </em>,
+          ]}
+        />
 
-        <p
-          className="fade-rise mt-6 max-w-xl text-pretty text-[clamp(1rem,1.2vw,1.125rem)] leading-[1.65] text-[var(--color-ink-soft)] md:mt-7"
-          style={{ "--rise-delay": "420ms" } as React.CSSProperties}
+        <Reveal
+          trigger="load"
+          delay={0.7}
+          y={18}
+          className="mt-6 max-w-[52ch] md:mt-7"
         >
-          {site.hero.sub}
-        </p>
+          <p className="text-pretty text-[clamp(1.0625rem,1.3vw,1.25rem)] leading-[1.65] text-[var(--color-bone-soft)]">
+            {site.hero.sub}
+          </p>
+        </Reveal>
 
-        <div
-          className="fade-rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-4 md:mt-9"
-          style={{ "--rise-delay": "520ms" } as React.CSSProperties}
+        <Reveal
+          trigger="load"
+          delay={0.85}
+          y={18}
+          className="mt-7 flex flex-wrap items-center gap-3 md:mt-9"
         >
           <Button href={site.cta.primary.href} variant="primary" withArrow>
             {site.cta.primary.label}
           </Button>
           <Button href="#work" variant="ghost" withArrow>
-            Watch the work
+            See the work
           </Button>
-        </div>
+        </Reveal>
       </Container>
 
-      {/* Data ledger — verified audience, stated as fact */}
+      {/* Ledger — verified audience, stated flat. No cards and no
+          icons: a number and what it is, the way a broadcast
+          lower-third carries it. */}
       <Container className="pb-6 md:pb-8">
-        <div
-          className="fade-rise flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-[var(--color-line)] pt-1 md:pt-5"
-          style={{ "--rise-delay": "640ms" } as React.CSSProperties}
+        <Reveal
+          trigger="load"
+          delay={1}
+          y={16}
+          className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6 border-t border-[var(--color-line)] pt-5"
         >
-          {/* Mobile: label/value rows · Desktop: columns */}
-          <dl className="w-full divide-y divide-[var(--color-line)] md:flex md:w-auto md:gap-x-14 md:divide-y-0">
-            {site.metrics
-              .filter((m) => !m.reachOnly)
-              .map((m) => (
-                <div
-                  key={m.label}
-                  className="flex items-baseline justify-between gap-6 py-3 md:block md:py-0"
-                >
-                  <dt className="kicker md:mb-1.5">{m.label}</dt>
-                  <dd className="serif tnum text-[1.375rem] leading-none md:text-[clamp(1.5rem,2.4vw,2rem)]">
-                    {m.value}
-                  </dd>
-                </div>
-              ))}
+          <dl className="flex w-full flex-col divide-y divide-[var(--color-line)] sm:w-auto sm:flex-row sm:gap-x-12 sm:divide-y-0 md:gap-x-16">
+            {headline.map((metric) => (
+              <div
+                key={metric.label}
+                className="flex items-baseline justify-between gap-6 py-3 sm:block sm:py-0"
+              >
+                <dt className="data sm:mb-2">{metric.label}</dt>
+                <dd className="display tnum text-[1.5rem] leading-none sm:text-[clamp(1.75rem,2.6vw,2.375rem)]">
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
           </dl>
 
-          <div className="hidden items-center gap-3 pb-1 text-[var(--color-ink-mute)] md:flex">
+          <div className="hidden items-center gap-3 pb-1 md:flex">
+            <span className="data-sm text-[var(--color-bone-mute)]">Scroll</span>
             <span
               aria-hidden="true"
-              className="inline-flex h-9 w-5 items-start justify-center rounded-pill border border-[var(--color-line-strong)] p-1"
+              className="block h-10 w-px overflow-hidden bg-[var(--color-line-strong)]"
             >
-              <span className="hero-scroll-dot block h-1.5 w-1 rounded-pill bg-[var(--color-ink-soft)]" />
+              <span className="scroll-tick block h-3 w-px bg-[var(--color-sodium)]" />
             </span>
-            <span className="kicker">Scroll</span>
           </div>
-        </div>
+        </Reveal>
       </Container>
     </section>
   );

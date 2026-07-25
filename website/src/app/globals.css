@@ -1,53 +1,94 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKENS — single source of truth
-   Dark-first. Luxury through restraint: black, off-white, one gold.
-   Three typographic voices: serif display / sans body / mono meta.
+   DESIGN TOKENS — "BLUE HOUR"
+   The palette is taken from the light in the work itself: a
+   luxury property shot at dusk. Cool blue-black shadows, a
+   limestone/bone neutral for text, deep dusk-blue atmosphere,
+   and one warm sodium accent that behaves like interior light
+   spilling out of a window. Gold is a jeweller's idea of
+   luxury; sodium light is an architectural one.
+
+   Three typographic voices:
+     Bodoni Moda   — display. Didone hairlines = film title card.
+     Archivo       — body/UI. Grotesque workhorse, quiet.
+     JetBrains Mono— data. Metrics, formats, specs, indices.
    ============================================================ */
 @theme {
-  /* Color */
-  --color-base: #0a0a0a;
-  --color-raised: #121212;
-  --color-raised-2: #181818;
-  --color-ink: #f4f2ed;
-  --color-ink-soft: #a8a6a0;
-  --color-ink-mute: #6e6c68; /* non-essential meta only */
-  --color-line: rgba(255, 255, 255, 0.1);
-  --color-line-strong: rgba(255, 255, 255, 0.24);
-  --color-gold: #c9a24b; /* non-text accent */
-  --color-gold-text: #e0bc6a; /* gold on small text (AA) */
-  --color-gold-muted: rgba(201, 162, 75, 0.4);
-  --color-success: #7fb069;
-  --color-error: #d4654e;
+  /* --- Surface (cool, never neutral black) --- */
+  --color-void: #07080b;
+  --color-night: #0c0e14;
+  --color-slate: #141822;
+  --color-slate-2: #1c2130;
 
-  /* Typography — wired via next/font in layout.tsx */
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  /* --- Ink (limestone / travertine) --- */
+  --color-bone: #efebe3;
+  --color-bone-soft: #a5a9b4; /* cool grey — dusk shadow, not warm grey */
+  /* Lightened from #6f7583, which measured 4.34:1 on --void and so
+     failed AA. This tier ended up carrying real content — "Preferred
+     for roles", the strip's tap/point hint — not just decoration, so
+     it has to clear 4.5:1. Now 4.79:1. */
+  --color-bone-mute: #767c8a;
 
-  /* Radius — sharp = architectural */
+  /* --- Rules --- */
+  --color-line: rgba(233, 229, 221, 0.11);
+  --color-line-strong: rgba(233, 229, 221, 0.24);
+
+  /* --- Sodium: interior light at dusk (the accent) --- */
+  --color-sodium: #f0b968; /* large / non-text */
+  --color-sodium-text: #f3c77f; /* small text on void — AA+ */
+  --color-sodium-dim: rgba(240, 185, 104, 0.38);
+
+  /* --- Dusk: the sky behind the building --- */
+  --color-dusk: #2e3d5c;
+  --color-dusk-deep: #1b2438;
+  --color-ember: #c05e2e; /* last light — used once, sparingly */
+
+  /* --- State --- */
+  --color-ok: #86bd6f;
+  --color-err: #e0705a;
+
+  /* --- Type --- */
+  --font-display: var(--font-bodoni), "Didot", Georgia, serif;
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+
+  /* --- Radius: architectural, near-sharp --- */
   --radius-none: 0px;
   --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-md: 3px;
   --radius-pill: 999px;
 
-  /* Rhythm */
-  --spacing-section: 6.5rem; /* mobile */
-  --spacing-section-lg: 11rem; /* desktop — editorial air */
-  --spacing-hero: 15rem;
+  /* --- Rhythm --- */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 10.5rem;
 
-  /* Layout */
-  --container-max: 1440px;
+  /* --- Layout --- */
+  --container-max: 1560px;
+  --gutter: 1.25rem;
 
-  /* Motion — filmic, decisive in, calm out */
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --dur-instant: 120ms;
-  --dur-fast: 240ms;
-  --dur-base: 400ms;
-  --dur-slow: 700ms;
+  /* --- Motion: slow, weighted, no overshoot ---
+     Every curve below decelerates into rest. Nothing springs
+     past its target — this is a dolly move, not a bounce. */
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1); /* the house curve */
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-tap: 180ms;
+  --dur-fast: 320ms;
+  --dur-base: 560ms;
+  --dur-slow: 900ms;
+  --dur-title: 1200ms;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+}
+@media (min-width: 1280px) {
+  :root {
+    --gutter: 4rem;
+  }
 }
 
 /* ============================================================
@@ -61,54 +102,78 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
-  scroll-padding-top: 5.5rem;
+  /* Lenis owns scrolling. Native smooth scroll is set only as the
+     no-JS / reduced-motion fallback, below. */
+  scroll-padding-top: 6rem;
 }
 
 body {
-  background-color: var(--color-base);
-  color: var(--color-ink);
+  background-color: var(--color-void);
+  color: var(--color-bone);
   font-family: var(--font-sans);
+  font-synthesis-weight: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* Serif display voice */
-.serif {
+/* Lenis: it drives scroll via transform on <html>; these are the
+   library's required host styles. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* --- Display voice ------------------------------------------
+   Bodoni is set tight and large. Its hairlines need optical
+   sizing to survive; never use it below ~1.25rem. */
+.display {
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-weight: 440;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
-.serif-italic {
+.display-italic {
   font-family: var(--font-display);
   font-optical-sizing: auto;
   font-style: italic;
   font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
-/* Mono meta voice — kickers, indices, data labels */
-.kicker {
+/* --- Data voice — metrics, formats, indices, labels --- */
+.data {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--color-ink-soft);
+  letter-spacing: 0.2em;
+  color: var(--color-bone-soft);
+}
+.data-sm {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
 }
 
-/* Tabular numerals */
 .tnum {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum";
 }
 
-/* Focus — visible, gold, never removed */
+/* --- Focus: sodium, always visible --- */
 :focus-visible {
-  outline: 2px solid var(--color-gold-text);
+  outline: 2px solid var(--color-sodium-text);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
@@ -117,8 +182,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-gold);
-  color: var(--color-base);
+  background: var(--color-sodium);
+  color: var(--color-void);
 }
 
 img,
@@ -128,145 +193,123 @@ svg {
   max-width: 100%;
 }
 
-/* Skip link */
 .skip-link {
   position: fixed;
   top: 0.75rem;
   left: 0.75rem;
-  z-index: 100;
+  z-index: 200;
   padding: 0.625rem 1rem;
-  background: var(--color-raised);
-  color: var(--color-ink);
+  background: var(--color-slate);
+  color: var(--color-bone);
   border: 1px solid var(--color-line-strong);
   border-radius: var(--radius-md);
-  transform: translateY(-150%);
-  transition: transform var(--dur-fast) var(--ease-standard);
+  transform: translateY(-160%);
+  transition: transform var(--dur-fast) var(--ease-cine);
 }
 .skip-link:focus {
   transform: translateY(0);
 }
 
 /* ============================================================
-   STATIC FILM-GRAIN (no animation — perf + a11y)
+   ATMOSPHERE
+   Static grain + a fixed dusk gradient. Both are painted once
+   and never animated — atmosphere should cost nothing.
    ============================================================ */
 .grain {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 1;
-  opacity: 0.04;
+  z-index: 2;
+  opacity: 0.035;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
 }
 
-/* ============================================================
-   ENTRANCE REVEAL — CSS + IO; hidden state gated behind .js
-   ============================================================ */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity var(--dur-slow) var(--ease-entrance),
-    transform var(--dur-slow) var(--ease-entrance);
-  will-change: opacity, transform;
-}
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
+/* The horizon: a single low dusk-blue wash so the page never
+   reads as flat black. Fixed, so it behaves like sky. */
+.horizon {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      120% 60% at 50% 100%,
+      rgba(46, 61, 92, 0.28),
+      transparent 62%
+    ),
+    radial-gradient(
+      80% 50% at 85% 0%,
+      rgba(27, 36, 56, 0.5),
+      transparent 60%
+    );
 }
 
-/* Hero scroll cue */
-@keyframes hero-scroll {
-  0%,
+/* ============================================================
+   TEXT UTILITIES
+   ============================================================ */
+.rule {
+  border-top: 1px solid var(--color-line);
+}
+
+/* Horizontal scrollers carry their own affordance (snap + a swipe
+   label), so the native bar is redundant chrome. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Masked line — the film-title device. The child translates up
+   from beneath a clipping parent. */
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em; /* Bodoni descenders must not clip */
+  margin-bottom: -0.08em;
+}
+
+/* Underline that draws from the left on hover (nav, text links) */
+.link-draw {
+  position: relative;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.2em;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur-base) var(--ease-cine);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* Scroll cue — a tick travelling down a hairline, like a playhead.
+   Slow and linear; it is a status indicator, not an invitation. */
+@keyframes scroll-tick {
+  0% {
+    transform: translateY(-100%);
+  }
+  55%,
   100% {
-    transform: translateY(0);
-    opacity: 0.4;
-  }
-  50% {
-    transform: translateY(6px);
-    opacity: 1;
+    transform: translateY(1000%);
   }
 }
-.hero-scroll-dot {
-  animation: hero-scroll 1.8s var(--ease-standard) infinite;
+.scroll-tick {
+  animation: scroll-tick 3.2s var(--ease-inout) infinite;
 }
 
 /* ============================================================
-   TITLE RISE — film-title entrance for the hero statement.
-   Pure CSS keyframes (runs without JS; end state = visible), so
-   there is no hidden-state risk. Reduced-motion collapses it.
-   ============================================================ */
-@keyframes title-rise {
-  from {
-    opacity: 0;
-    transform: translateY(110%);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.mask-line {
-  display: block;
-  overflow: hidden;
-}
-.mask-line > * {
-  display: block;
-  animation: title-rise 0.9s var(--ease-entrance) both;
-  animation-delay: var(--rise-delay, 0ms);
-}
-@keyframes fade-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.fade-rise {
-  animation: fade-rise 0.8s var(--ease-entrance) both;
-  animation-delay: var(--rise-delay, 0ms);
-}
-
-/* ============================================================
-   MARQUEE — the discipline ticker. One slow, quiet strip; the
-   track holds two copies of the content and shifts by half.
-   Reduced-motion freezes it at the start (still readable).
-   ============================================================ */
-.marquee {
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    black 8%,
-    black 92%,
-    transparent
-  );
-}
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee 48s linear infinite;
-}
-
-/* ============================================================
-   THEATER — the work detail dialog. Native <dialog> for focus
-   trapping / Esc; styled as a cinema screen.
+   THEATER — native <dialog>, styled as a projection.
    ============================================================ */
 .theater {
   border: none;
@@ -276,25 +319,35 @@ svg {
   width: 100%;
   height: 100dvh;
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-bone);
+  overflow: hidden;
 }
 .theater::backdrop {
-  background: rgba(6, 6, 6, 0.94);
-}
-.theater[open] {
-  animation: fade-rise 0.45s var(--ease-entrance) both;
+  background: rgba(4, 5, 7, 0.9);
+  backdrop-filter: blur(8px);
 }
 
 /* ============================================================
    REDUCED MOTION
+   The JS side reads the same preference (usePrefersReducedMotion)
+   and drops the strip, the parallax and video autoplay entirely.
+   This covers everything that never needed JS.
+   (No-JS is handled by the <noscript> block in layout.tsx.)
    ============================================================ */
 @media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: auto;
+    scroll-behavior: auto !important;
   }
-  .js [data-reveal] {
-    transition: opacity 0.2s linear;
-    transform: none;
+  /* Motion serialises each reveal's hidden state into the SSR HTML,
+     where the preference isn't known yet, and it won't re-apply a
+     changed `initial` after hydration — so anything still off-screen
+     keeps a translate the client would never have chosen. Killing
+     transforms here means reduced-motion visitors get the fade and
+     never the travel, whatever the server guessed. Motion animates by
+     writing inline styles, not CSS transitions, so the duration
+     overrides below cannot cover this on their own. */
+  [data-anim] {
+    transform: none !important;
   }
   *,
   *::before,

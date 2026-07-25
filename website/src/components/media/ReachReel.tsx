@@ -1,25 +1,22 @@
 "use client";
 
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { BackgroundVideo } from "./BackgroundVideo";
-
-/* Visitors who ask for less motion or less data shouldn't get audio+video
-   thrown at them on open — the theater still shows, but playback waits for an
-   explicit press on the controls. Mirrors FilmGallery's gating. */
-const prefersStill = () =>
-  typeof window !== "undefined" &&
-  (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ||
-    window.matchMedia?.("(prefers-reduced-data: reduce)").matches ||
-    // @ts-expect-error — non-standard but widely present
-    navigator.connection?.saveData === true);
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+import { useInView } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
+import { cn } from "@/lib/cn";
 
 /**
- * The Reach reel — a muted, looping preview in the ledger that opens into a
- * theater on click. Mirrors the work gallery (FilmGallery): a native <dialog>
- * (focus trap, Esc, focus restore for free) plays the clip full-size *with
- * sound*, since opening is a user gesture; if the browser still declines
- * audio autoplay it falls back to muted so the film always plays. Honors
- * reduced-motion / Save-Data by leaving playback to the visible controls.
+ * The reach reel — the audience, made visible beside the numbers that
+ * count it.
+ *
+ * It is 4.9MB, so nothing is fetched until the section is genuinely
+ * approaching the viewport. It plays muted by default (the only
+ * behaviour browsers will allow unprompted, and the only one that
+ * isn't rude); sound is opt-in via a real control.
+ *
+ * Reduced motion: it does not autoplay. The poster stands, and the
+ * same control starts it deliberately.
  */
 export function ReachReel({
   src,
@@ -30,148 +27,107 @@ export function ReachReel({
   poster: string | null;
   caption: string;
 }) {
-  const [open, setOpen] = useState(false);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const titleId = useId();
+  const reduce = usePrefersReducedMotion();
+  const near = useInView(wrapRef, { once: true, margin: "0px 0px 40% 0px" });
 
-  const close = useCallback(() => dialogRef.current?.close(), []);
+  const [playing, setPlaying] = useState(false);
+  const [muted, setMuted] = useState(true);
+  // Loading is derived: approaching the viewport, or asked for.
+  const [requested, setRequested] = useState(false);
+  const loaded = requested || (near && !reduce);
 
-  /* Mount → showModal; play with sound (allowed off the click gesture), else
-     fall back to muted. Reduced-motion / Save-Data skip autoplay entirely —
-     the controls are there to start it. Unmounting on close stops playback. */
   useEffect(() => {
-    if (!open) return;
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    dialog.showModal();
-    const v = videoRef.current;
-    if (v && !prefersStill()) {
-      v.muted = false;
-      v.play().catch(() => {
-        v.muted = true;
-        v.play().catch(() => {});
-      });
+    const video = videoRef.current;
+    if (!video || !loaded) return;
+    // Autoplay only when motion is welcome — but an explicit press
+    // always starts it, reduced motion or not.
+    if (reduce && !requested) return;
+    void video.play().catch(() => {});
+  }, [loaded, reduce, requested]);
+
+  const toggleSound = () => {
+    setRequested(true);
+    const video = videoRef.current;
+    // First press with nothing loaded yet: mount the element unmuted,
+    // and let the mount effect start it.
+    if (!video) {
+      setMuted(false);
+      return;
     }
-  }, [open]);
+    if (video.paused) void video.play().catch(() => {});
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-haspopup="dialog"
-        aria-label={`${caption} — watch the reel with sound`}
-        className="group block h-full w-full cursor-pointer text-left"
+    <figure
+      ref={wrapRef}
+      className="relative mx-auto w-full max-w-[320px] lg:max-w-none"
+    >
+      <div
+        className="relative aspect-[9/16] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line)] bg-[var(--color-night)]"
+        style={{
+          backgroundImage:
+            "radial-gradient(110% 80% at 50% 100%, rgba(46,61,92,0.5), transparent 60%)",
+        }}
       >
-        <div className="relative aspect-[9/16] h-full w-full overflow-hidden rounded-md border border-[var(--color-line)] bg-[var(--color-raised)] transition-[border-color] duration-[400ms] ease-[var(--ease-standard)] group-hover:border-[var(--color-gold-muted)] group-focus-visible:border-[var(--color-gold-muted)] lg:aspect-auto">
-          <BackgroundVideo src={src} poster={poster} />
-
-          {/* Lower scrim so the caption reads over any frame */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3"
-            style={{
-              backgroundImage:
-                "linear-gradient(0deg, rgba(8,8,8,0.85) 0%, rgba(8,8,8,0.35) 55%, rgba(8,8,8,0) 100%)",
-            }}
+        {poster && (
+          <Image
+            src={poster}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 30vw, 320px"
+            className={cn(
+              "object-cover transition-opacity duration-[var(--dur-slow)]",
+              playing ? "opacity-0" : "opacity-100",
+            )}
           />
+        )}
 
-          {/* Hairline vignette to seat the clip in the dark surface */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-inset ring-[var(--color-line)]"
-          />
-
-          {/* Watch affordance — signals the clip is playable with sound */}
-          <span className="kicker absolute right-4 top-4 inline-flex items-center gap-2 rounded-pill border border-[var(--color-line-strong)] bg-[rgba(10,10,10,0.55)] px-3 py-1.5 text-[var(--color-ink)] backdrop-blur-sm transition-colors duration-[240ms] group-hover:border-[var(--color-gold-muted)] group-hover:text-[var(--color-gold-text)]">
-            <svg
-              width="10"
-              height="10"
-              viewBox="0 0 10 10"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M1.5 0.5v9l7.5-4.5z" />
-            </svg>
-            Watch
-          </span>
-
-          <span className="kicker absolute inset-x-0 bottom-0 flex items-center gap-2 p-4 text-[var(--color-ink)]">
-            <span
-              aria-hidden="true"
-              className="inline-block size-1.5 rounded-pill bg-[var(--color-gold)]"
-            />
-            {caption}
-          </span>
-        </div>
-      </button>
-
-      {open && (
-        <dialog
-          ref={dialogRef}
-          className="theater"
-          aria-labelledby={titleId}
-          onClose={() => setOpen(false)}
-        >
-          {/* The wrapper fills the dialog, so it — not the dialog element —
-              receives backdrop clicks; the panel stops propagation. */}
-          <div
-            className="flex min-h-full items-center justify-center p-5 md:p-10"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) close();
-            }}
+        {loaded && (
+          <video
+            ref={videoRef}
+            muted={muted}
+            loop
+            playsInline
+            preload="metadata"
+            poster={poster ?? undefined}
+            onPlaying={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            className={cn(
+              "absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--dur-slow)]",
+              playing ? "opacity-100" : "opacity-0",
+            )}
           >
-            <div className="w-full max-w-[380px]">
-              <div className="mb-5 flex items-baseline justify-between gap-6 border-b border-[var(--color-line)] pb-4">
-                <span
-                  id={titleId}
-                  className="kicker flex items-center gap-2 text-[var(--color-gold-text)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="inline-block size-1.5 rounded-pill bg-[var(--color-gold)]"
-                  />
-                  {caption}
-                </span>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="kicker inline-flex items-center gap-2 text-[var(--color-ink-soft)] transition-colors duration-[240ms] hover:text-[var(--color-ink)]"
-                >
-                  Close
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    aria-hidden="true"
-                  >
-                    <path
-                      d="M6 6l12 12M18 6L6 18"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                </button>
-              </div>
+            <source src={src} type="video/mp4" />
+          </video>
+        )}
 
-              <video
-                ref={videoRef}
-                className="mx-auto aspect-[9/16] max-h-[78dvh] w-full rounded-md border border-[var(--color-line)] bg-[var(--color-raised)] object-cover"
-                controls
-                loop
-                playsInline
-                preload="auto"
-                poster={poster ?? undefined}
-              >
-                <source src={src} />
-              </video>
-            </div>
-          </div>
-        </dialog>
-      )}
-    </>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-1/3"
+          style={{
+            backgroundImage:
+              "linear-gradient(to top, rgba(7,8,11,0.9), transparent)",
+          }}
+        />
+
+        <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-3 p-4">
+          <figcaption className="data-sm text-[var(--color-bone)]">
+            {caption}
+          </figcaption>
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={!muted}
+            className="data-sm inline-flex items-center gap-2 rounded-[var(--radius-pill)] border border-[var(--color-line-strong)] bg-[rgba(7,8,11,0.55)] px-3 py-1.5 text-[var(--color-bone)] backdrop-blur-sm transition-colors duration-[var(--dur-base)] hover:border-[var(--color-sodium)] hover:text-[var(--color-sodium-text)]"
+          >
+            {muted ? "Sound on" : "Sound off"}
+          </button>
+        </div>
+      </div>
+    </figure>
   );
 }

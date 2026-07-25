@@ -81,9 +81,9 @@ export const site = {
 
   nav: [
     { label: "Work", href: "#work" },
-    { label: "Reach", href: "#impact" },
-    { label: "Practice", href: "#services" },
-    { label: "About", href: "#about" },
+    { label: "Reach", href: "#reach" },
+    { label: "Practice", href: "#practice" },
+    { label: "Profile", href: "#profile" },
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
 

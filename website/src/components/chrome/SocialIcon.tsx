@@ -1,6 +1,7 @@
 import type { SocialPlatform } from "@/content/site";
 
-/** Thin-line, minimal, monochrome glyphs (docs/design-system.md §8). */
+/** Thin-line monochrome glyphs — drawn at the same 1.4 stroke as the
+ *  page's hairline rules so icons and rules read as one system. */
 export function SocialIcon({
   platform,
   className,
