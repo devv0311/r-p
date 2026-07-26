@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { CINE } from "@/components/motion/ease";
@@ -15,14 +16,27 @@ import { useClientValue, usePrefersReducedMotion } from "@/lib/useMediaQuery";
  * above it exists to make white text survivable on top of moving
  * images.
  *
- * The push-out (1.06 → 1.00 over 2.4s) is the only scale move on the
- * site: a camera settling, not a zoom.
+ * The still comes first, always. The reel is 1.9MB and this audience
+ * arrives on a phone from a DM, so for the first second or two of a
+ * cold load there was nothing behind the title but the grade — a black
+ * rectangle where the argument is supposed to be. The poster is the
+ * film's own frame 0, so the reel fades in over an image it matches
+ * exactly and the cut is invisible.
  *
- * Restraint: no video at all on Save-Data connections or under
- * reduced-motion — the graded gradient stands in and the section
- * loses nothing structural.
+ * It also means Save-Data and reduced-motion visitors, who never get
+ * the video, now get the shot instead of an empty gradient.
+ *
+ * The push-out (1.06 → 1.00 over 2.4s) is the only scale move on the
+ * site: a camera settling, not a zoom. Still and reel sit inside it
+ * together, so the settle happens once, to the frame, not to a layer.
  */
-export function HeroFilm({ src }: { src: string | null }) {
+export function HeroFilm({
+  src,
+  poster,
+}: {
+  src: string | null;
+  poster: string | null;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = usePrefersReducedMotion();
@@ -79,13 +93,30 @@ export function HeroFilm({ src }: { src: string | null }) {
           animate={{ scale: 1 }}
           transition={{ duration: 2.4, ease: CINE }}
         >
+          {/* The still. Decorative — the h1 in front of it carries the
+              meaning — but it is the LCP candidate, so it is fetched at
+              priority and sized for the full bleed. */}
+          {poster && (
+            <Image
+              src={poster}
+              alt=""
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+            />
+          )}
+
           {allowVideo && src && (
             <motion.video
               ref={videoRef}
               muted
               loop
               playsInline
-              preload="auto"
+              /* The still is already carrying the frame, so there is no
+                 reason to pull the whole file before play() asks for it.
+                 play() below starts the fetch either way. */
+              preload="metadata"
               aria-hidden="true"
               tabIndex={-1}
               onLoadedData={() => setReady(true)}
@@ -94,7 +125,10 @@ export function HeroFilm({ src }: { src: string | null }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: ready ? 1 : 0 }}
               transition={{ duration: 1.1, ease: CINE }}
-              className="h-full w-full object-cover"
+              /* Positioned, not static: the still above it is a `fill`
+                 Image and therefore absolute, and a static sibling would
+                 paint underneath it however the DOM is ordered. */
+              className="absolute inset-0 h-full w-full object-cover"
             >
               <source src={src} type="video/mp4" />
             </motion.video>

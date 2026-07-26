@@ -55,9 +55,15 @@
   --radius-md: 3px;
   --radius-pill: 999px;
 
-  /* --- Rhythm --- */
-  --spacing-section: 6rem;
-  --spacing-section-lg: 10.5rem;
+  /* --- Rhythm ---
+     Both are applied top and bottom, so the figure between two sections
+     is double what it says. At 10.5rem that was 21rem of nothing between
+     every pair of sections, and on a wide screen three of the gaps read
+     as "the page didn't load" rather than as restraint. 8rem still
+     leaves 16rem between sections — generous by any measure, and the
+     section heads carry their own 5rem below them on top of it. */
+  --spacing-section: 5.5rem;
+  --spacing-section-lg: 8rem;
 
   /* --- Layout --- */
   --container-max: 1560px;
@@ -154,12 +160,32 @@ html.lenis body {
   letter-spacing: 0.2em;
   color: var(--color-bone-soft);
 }
+/* 11px, not 10px. This tier carries real labels — the masthead handle,
+   card eyebrows, the portrait credit, the sound toggle — and 10px
+   uppercase mono at 0.22em is below the size at which any of it is
+   comfortably readable, on a page whose audience is reading it on a
+   phone. */
 .data-sm {
   font-family: var(--font-mono);
-  font-size: 0.625rem;
+  font-size: 0.6875rem;
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
+}
+
+/* The data voice for a full line rather than a label.
+   `.data` and `.data-sm` are uppercase with wide tracking, which is
+   right for two or three words and wrong for forty characters: a
+   sentence set in caps is read letter by letter. This keeps the mono
+   register and drops the caps, so the long factual lines — the credits
+   figures, availability, the colophon — stay in the same voice and stay
+   legible. */
+.data-line {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--color-bone-soft);
 }
 
 .tnum {

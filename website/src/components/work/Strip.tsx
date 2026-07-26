@@ -160,8 +160,6 @@ function PinnedStrip({
   // both be expressed against the same authored geometry as the height.
   const progressUnit = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
-  const developers = new Set(items.map((item) => item.developer)).size;
-
   return (
     <div
       ref={outerRef}
@@ -201,15 +199,22 @@ function PinnedStrip({
           {/* Leader card. A filmstrip starts with one, and it also
               guarantees the track is wider than the viewport — with
               only four frames, a wide screen would otherwise fit them
-              all and the pin would have nothing to move. */}
+              all and the pin would have nothing to move.
+
+              It used to read "The strip / 4 campaigns, 3 developers."
+              Two faults, both self-inflicted: it named the widget rather
+              than the work, and it counted a deliberately curated list
+              downward — the one place on the page that volunteered how
+              short it is. Scope of ownership is the stronger fact and it
+              is the one every entry's Role row can back up. */}
           <div className="w-[clamp(300px,30vw,460px)] shrink-0 pl-[var(--gutter)] pr-4">
             <p className="data mb-5 text-[var(--color-sodium-text)]">
-              The strip
+              Selected work
             </p>
             <p className="display text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1]">
-              {items.length} campaigns,
+              Campaigns,
               <br />
-              <em className="display-italic">{developers} developers.</em>
+              <em className="display-italic">start to finish.</em>
             </p>
           </div>
 

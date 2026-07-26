@@ -6,6 +6,7 @@ import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
 import { Wordmark } from "./Wordmark";
 import { List, X } from "@phosphor-icons/react/dist/ssr";
 import { SocialIcon, ICON_WEIGHT } from "./SocialIcon";
+import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { CINE, DUR } from "@/components/motion/ease";
 import { lockScroll } from "@/lib/smooth-scroll";
@@ -145,7 +146,12 @@ export function Header() {
               onClick={() => setMenuOpen(true)}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="data flex items-center gap-2.5 py-1 text-[var(--color-bone)] md:hidden"
+              /* `min-h-11` is the 44px floor. The row is already 52px
+                 tall because of the mark, so the target grows into space
+                 the bar had anyway and nothing shifts. `-mr-1` pulls the
+                 widened box back off the gutter so the glyph stays
+                 optically aligned with the container edge. */
+              className="data -mr-1 flex min-h-11 items-center gap-2.5 pl-3 pr-1 text-[var(--color-bone)] md:hidden"
             >
               Menu
               <List size={18} weight={ICON_WEIGHT} aria-hidden />
@@ -195,7 +201,7 @@ function MobileMenu({
               <button
                 type="button"
                 onClick={onClose}
-                className="data flex items-center gap-2.5 py-1 text-[var(--color-bone)]"
+                className="data -mr-1 flex min-h-11 items-center gap-2.5 pl-3 pr-1 text-[var(--color-bone)]"
               >
                 Close
                 <X size={18} weight={ICON_WEIGHT} aria-hidden />
@@ -234,6 +240,21 @@ function MobileMenu({
                 ))}
               </ul>
             </nav>
+
+            {/* The conversion action, in the only navigation a phone
+                visitor ever sees. The overlay used to offer five section
+                links and three social icons and no way to actually get in
+                touch — the one thing the site exists to make happen was
+                the one thing the menu left out. */}
+            <Button
+              href={site.cta.primary.href}
+              variant="primary"
+              withArrow
+              onClick={onClose}
+              className="mb-8 w-full"
+            >
+              {site.cta.primary.label}
+            </Button>
 
             <div className="flex items-center gap-3 pb-8">
               {site.socials.map((social) => (

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { MaskLines } from "@/components/motion/MaskLines";
 import { HeroFilm } from "@/components/media/HeroFilm";
-import { heroVideo } from "@/lib/assets";
+import { heroVideo, heroPoster } from "@/lib/assets";
 import { site } from "@/content/site";
 
 /**
@@ -26,14 +26,26 @@ import { site } from "@/content/site";
  */
 export function Hero() {
   const film = heroVideo();
+  const still = heroPoster();
 
   return (
     <section
       id="top"
       aria-label="Introduction"
-      className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-20 md:pt-24"
+      /* The top padding is header clearance, and it is deliberately
+         larger than the 80px bar. The content below is bottom-aligned,
+         so at normal text size this padding is invisible — it only ever
+         does anything once the type is large enough for the block to
+         reach the top of the frame. That is exactly the case it exists
+         for: at 200% the masthead wraps to two lines and grows past
+         the bar's usual height, and the slate line was ending up
+         underneath it.
+
+         No `overflow-hidden` here either. HeroFilm clips itself, so the
+         only thing the section's own clip could ever cut was the type. */
+      className="relative isolate flex min-h-[100svh] flex-col pt-[7rem] md:pt-[7.5rem]"
     >
-      <HeroFilm src={film} />
+      <HeroFilm src={film} poster={still} />
 
       <Container className="flex flex-1 flex-col justify-end pb-16 md:pb-24">
         {/* Slate line — role, then route. Both are facts. */}
@@ -58,7 +70,14 @@ export function Hero() {
           trigger="load"
           delay={0.35}
           stagger={0.1}
-          className="display max-w-[15ch] text-[clamp(2.75rem,8.4vw,7rem)]"
+          /* `overflow-wrap: anywhere` is the zoom guard, not a style
+             choice. The clamp floor is in rem, so at 200% text size the
+             headline doubles while `vw` does not — "cinematic." then
+             overruns the measure and the mask's `overflow: hidden`
+             silently ate the right edge of the word. Breaking is worse
+             than nothing to look at and better than losing content
+             (WCAG 1.4.4); at normal sizes it never triggers. */
+          className="display max-w-[15ch] text-[clamp(2.75rem,8.4vw,7rem)] [overflow-wrap:anywhere]"
           lines={[
             site.hero.line1,
             <em

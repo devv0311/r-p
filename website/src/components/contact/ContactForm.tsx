@@ -194,7 +194,7 @@ function FieldShell({
 }) {
   return (
     <div className="group relative">
-      <label htmlFor={id} className="data mb-3 block">
+      <label htmlFor={id} className="data mb-2 block">
         {label}
         {required && (
           <span className="text-[var(--color-sodium-text)]" aria-hidden="true">
@@ -252,7 +252,10 @@ function Field({
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
         aria-required={required ? "true" : undefined}
-        className="w-full bg-transparent pb-3 text-[1rem] text-[var(--color-bone)] placeholder:text-[var(--color-bone-mute)]"
+        /* min-h-11: a ruled field is a thin field, and these were 36px
+           tall on a phone. The label above gives back the 8px so the
+           section's rhythm is unchanged. */
+        className="w-full min-h-11 bg-transparent pb-3 text-[1rem] text-[var(--color-bone)] placeholder:text-[var(--color-bone-mute)]"
       />
     </FieldShell>
   );

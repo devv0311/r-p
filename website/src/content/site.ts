@@ -23,6 +23,8 @@ export type Metric = {
   sub?: string;
   /** show only in the Reach section, not the hero ledger */
   reachOnly?: boolean;
+  /** compressed label for the credits band, where the full one won't fit */
+  short?: string;
 };
 export type Fact = { label: string; value: string };
 
@@ -120,14 +122,16 @@ export const site = {
     {
       value: "88K",
       label: "YouTube subscribers",
+      short: "YouTube",
       href: "https://www.youtube.com/@RahulJakharVlogs",
     },
     {
       value: "47.3K",
       label: "Instagram followers",
+      short: "Instagram",
       href: "https://www.instagram.com/rahuljakhar09/",
     },
-    { value: "2.1M+", label: "Monthly reach" },
+    { value: "2.1M+", label: "Monthly reach", short: "monthly reach" },
     {
       value: "870K+",
       label: "Real estate page reach",

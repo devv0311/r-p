@@ -66,7 +66,7 @@ export function Contact() {
             For in-house roles and select collaborations. Replies come from
             me, not an agency.
           </p>
-          <p className="data mb-10 text-[var(--color-sodium-text)]">
+          <p className="data-line mb-10 text-[var(--color-sodium-text)]">
             {site.availability.short}
           </p>
 

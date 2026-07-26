@@ -21,7 +21,9 @@ export function Wordmark({
     <a
       href="#top"
       aria-label={`${site.name}, home`}
-      className={cn("group inline-flex items-center gap-3", className)}
+      /* min-h-11: the mark is 42px on small screens, which left the whole
+         home link a pixel under the 44px touch floor. */
+      className={cn("group inline-flex min-h-11 items-center gap-3", className)}
     >
       {logo && (
         <Image

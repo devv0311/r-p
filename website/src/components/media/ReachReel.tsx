@@ -122,7 +122,7 @@ export function ReachReel({
             type="button"
             onClick={toggleSound}
             aria-pressed={!muted}
-            className="data-sm inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-pill)] border border-[var(--color-line-strong)] bg-[rgba(7,8,11,0.55)] px-3 py-1.5 text-[var(--color-bone)] backdrop-blur-sm transition-colors duration-[var(--dur-base)] hover:border-[var(--color-sodium)] hover:text-[var(--color-sodium-text)]"
+            className="data-sm inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-[var(--radius-pill)] border border-[var(--color-line-strong)] bg-[rgba(7,8,11,0.55)] px-4 text-[var(--color-bone)] backdrop-blur-sm transition-colors duration-[var(--dur-base)] hover:border-[var(--color-sodium)] hover:text-[var(--color-sodium-text)]"
           >
             {muted ? "Sound on" : "Sound off"}
           </button>

@@ -33,6 +33,9 @@ Thumbs.db
 # Browser-automation artifacts (screenshots, console logs)
 .playwright-mcp/
 
+# Design-tooling output: critique snapshots and detector screenshots
+.impeccable/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

@@ -58,21 +58,30 @@ export function Footer() {
             <p className="text-pretty text-[0.875rem] leading-[1.7] text-[var(--color-bone-soft)]">
               {site.availability.long}
             </p>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8125rem]">
+            {/* These two are 19.5px of text — the email being the primary
+                contact route on the page, rendered at under half the
+                touch floor. The anchor carries the 44px box and the span
+                carries the rule, so the underline still draws under the
+                words rather than at the foot of the padding. */}
+            <div className="-my-2 flex flex-wrap items-center gap-x-6 text-[0.8125rem]">
               <a
                 href={`mailto:${site.contactEmail}`}
-                className="link-draw text-[var(--color-bone-soft)] transition-colors duration-[var(--dur-base)] hover:text-[var(--color-bone)]"
+                className="group inline-flex min-h-11 items-center text-[var(--color-bone-soft)] transition-colors duration-[var(--dur-base)] hover:text-[var(--color-bone)]"
               >
-                {site.contactEmail}
+                <span className="link-draw group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+                  {site.contactEmail}
+                </span>
               </a>
               {resume && (
                 <a
                   href={resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-draw text-[var(--color-bone-soft)] transition-colors duration-[var(--dur-base)] hover:text-[var(--color-bone)]"
+                  className="group inline-flex min-h-11 items-center text-[var(--color-bone-soft)] transition-colors duration-[var(--dur-base)] hover:text-[var(--color-bone)]"
                 >
-                  Résumé
+                  <span className="link-draw group-hover:after:scale-x-100 group-focus-visible:after:scale-x-100">
+                    Résumé
+                  </span>
                 </a>
               )}
             </div>
@@ -94,7 +103,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="data-sm text-[var(--color-bone-mute)]">
+            <p className="data-line text-[var(--color-bone-mute)]">
               © {year} {site.name} · Gurugram → Dubai
             </p>
           </div>

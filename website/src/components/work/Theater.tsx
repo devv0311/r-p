@@ -90,6 +90,14 @@ export function Theater({
                     loop
                     playsInline
                     preload="metadata"
+                    /* Chrome's overflow menu otherwise offers Download on
+                       every master. This is a portfolio, not a delivery
+                       folder; the reel is here to be watched, not
+                       collected. Neither attribute is a security
+                       control — it removes the invitation, not the
+                       possibility. */
+                    controlsList="nodownload noremoteplayback"
+                    disablePictureInPicture
                     className="h-full w-full object-cover"
                   >
                     <source src={item.videoUrl} type="video/mp4" />

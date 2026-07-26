@@ -4,7 +4,11 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { Play } from "@phosphor-icons/react/dist/ssr";
-import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
+import {
+  useClientValue,
+  useMediaQuery,
+  usePrefersReducedMotion,
+} from "@/lib/useMediaQuery";
 import type { ResolvedWorkItem } from "@/lib/assets";
 import { CINE, DUR } from "@/components/motion/ease";
 import { cn } from "@/lib/cn";
@@ -12,15 +16,25 @@ import { cn } from "@/lib/cn";
 /**
  * One frame of the strip.
  *
- * Rest → hover is a crossfade, not a swap: the branded cover dissolves
+ * Rest → active is a crossfade, not a swap: the branded cover dissolves
  * as the campaign's own reel comes up underneath it, the frame lifts a
  * few pixels, and a sodium rule draws across the base. The reel is the
- * proof, so hovering should feel like the footage was always running
- * and the cover simply lifted off it.
+ * proof, so it should feel like the footage was always running and the
+ * cover simply lifted off it.
  *
- * The films are 8–12MB each. Nothing is fetched until you point at a
- * card (`preload="none"` plus a late `src`), so the section costs four
- * images on load and no video at all.
+ * What counts as "active" depends on what the visitor has. With a
+ * pointer it is hover or focus. Without one it is being in view — a
+ * phone has no hover event, so gating the footage on one meant the
+ * majority of this audience scrolled past the entire portfolio and saw
+ * four still covers. The cards are the argument; they cannot be the one
+ * thing a phone never gets.
+ *
+ * Nothing is fetched until a card is actually activated (`preload="none"`
+ * plus a late `src`), so the section still costs four images on load and
+ * no video at all. What plays is the preview cut where one exists —
+ * ~200KB rather than the 8–12MB film, which is what makes arming on
+ * scroll defensible on a mobile connection at all. Save-Data and the
+ * slow-connection tiers opt out entirely and keep the covers.
  */
 export function ReelCard({
   item,
@@ -42,28 +56,64 @@ export function ReelCard({
    */
   size?: "strip" | "rail";
 }) {
+  const frameRef = useRef<HTMLElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const reduce = usePrefersReducedMotion();
 
-  const canPreview = Boolean(item.videoUrl) && !reduce;
+  /* No pointer means no hover, so the card has to arm itself. `false` is
+     the safe baseline here in both directions: a desktop never falls
+     into the observer path, and a phone reaches it one render after
+     mount rather than never. */
+  const isTouch = useMediaQuery("(hover: none)");
 
-  const activate = useCallback(() => {
-    onActiveChange(true);
+  /* Both are explicit opt-outs from the visitor's side. `saveData` is
+     the stated preference; the 2G tiers are the same preference implied
+     by the network, and this audience is often on one of them. */
+  const frugal = useClientValue(() => {
+    const connection = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    if (!connection) return false;
+    return Boolean(
+      connection.saveData ||
+        connection.effectiveType === "slow-2g" ||
+        connection.effectiveType === "2g",
+    );
+  }, false);
+
+  const canPreview = Boolean(item.previewUrl) && !reduce && !frugal;
+
+  /* Arming attaches the src; the effect below starts the first play once
+     the element has one. After that the element is loaded, so a repeat
+     activation plays it directly rather than waiting a render. */
+  const start = useCallback(() => {
     if (!canPreview) return;
-    setArmed(true);
-  }, [canPreview, onActiveChange]);
+    if (armed) void videoRef.current?.play().catch(() => {});
+    else setArmed(true);
+  }, [armed, canPreview]);
 
-  const deactivate = useCallback(() => {
-    onActiveChange(false);
+  const stop = useCallback(() => {
     const video = videoRef.current;
     if (video) {
       video.pause();
       video.currentTime = 0;
     }
     setPlaying(false);
-  }, [onActiveChange]);
+  }, []);
+
+  const activate = useCallback(() => {
+    onActiveChange(true);
+    start();
+  }, [onActiveChange, start]);
+
+  const deactivate = useCallback(() => {
+    onActiveChange(false);
+    stop();
+  }, [onActiveChange, stop]);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -71,8 +121,30 @@ export function ReelCard({
     void video.play().catch(() => {});
   }, [armed]);
 
+  /* Touch: in view is the activation. Deliberately *not* wired to
+     `onActiveChange` — dimming the other cards is a pointer affordance,
+     and driving it from scroll position would dim the strip at random as
+     you swipe. The threshold is high enough that a card mostly on
+     screen plays and a card halfway off it does not, so on a snap
+     scroller roughly one film is ever in flight. */
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!isTouch || !canPreview || !frame) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { threshold: 0.65 },
+    );
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [canPreview, isTouch, start, stop]);
+
   return (
     <motion.article
+      ref={frameRef}
       animate={{ opacity: dimmed ? 0.42 : 1 }}
       transition={{ duration: DUR.base, ease: CINE }}
       className="relative shrink-0"
@@ -84,7 +156,12 @@ export function ReelCard({
         onPointerLeave={deactivate}
         onFocus={activate}
         onBlur={deactivate}
-        aria-label={`${item.title} for ${item.developer}, open film and campaign detail`}
+        /* The category is in the name deliberately. The cover is
+           decorative and the reel is `aria-hidden`, so without it a
+           screen-reader visitor could reach the end of the work section
+           having been told four titles and four client names and nothing
+           whatsoever about what any of the work is. */
+        aria-label={`${item.title} for ${item.developer}. ${item.category}. Open the film and the campaign record.`}
         className={cn(
           "group block text-left",
           // 38.25svh is exactly 9:16 of 68svh — the frame fills the
@@ -118,7 +195,7 @@ export function ReelCard({
                 "absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-cine)]",
                 playing ? "opacity-100" : "opacity-0",
               )}
-              {...(armed && item.videoUrl ? { src: item.videoUrl } : {})}
+              {...(armed && item.previewUrl ? { src: item.previewUrl } : {})}
             />
           )}
 

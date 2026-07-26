@@ -13,6 +13,8 @@ type Props = {
   rel?: string;
   type?: "button" | "submit";
   disabled?: boolean;
+  /** Also fires on the link shape — the mobile menu closes behind its CTA. */
+  onClick?: () => void;
 };
 
 const shell =
@@ -38,6 +40,7 @@ export function Button({
   rel,
   type = "button",
   disabled,
+  onClick,
 }: Props) {
   const isPrimary = variant === "primary";
 
@@ -75,14 +78,25 @@ export function Button({
 
   if (href !== undefined) {
     return (
-      <a href={href} target={target} rel={rel} className={classes}>
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        onClick={onClick}
+        className={classes}
+      >
         {inner}
       </a>
     );
   }
 
   return (
-    <button type={type} disabled={disabled} className={classes}>
+    <button
+      type={type}
+      disabled={disabled}
+      onClick={onClick}
+      className={classes}
+    >
       {inner}
     </button>
   );
