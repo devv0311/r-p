@@ -1,5 +1,10 @@
 # Development Roadmap — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> Historical. Records how the project was sequenced; not a description of the current state.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to all Phase 3 docs. Sequences the project into logical milestones with **deliverables, dependencies, exit criteria, and required inputs**. Phases are gated: implementation does not begin until the Phase 3 documents are approved.
 >
 > No fixed calendar dates are assigned (the brief states no hard deadline); milestones are ordered by dependency. Effort sizes are relative (S/M/L).

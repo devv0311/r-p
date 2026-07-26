@@ -1,5 +1,10 @@
 # Interaction & Motion — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> **Superseded.** The motion system was rebuilt on Motion + Lenis with one easing curve. The live definitions are `website/src/components/motion/ease.ts` and the motion tokens in `globals.css`.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to [`design-system.md`](design-system.md) and [`information-architecture.md`](information-architecture.md). The **behavioral blueprint** so implementation needs no guesswork: an **interaction map** (every interactive element and its behavior) and an **animation timeline** (choreographed, time-stamped sequences with easing, duration, triggers, and reduced-motion fallbacks).
 >
 > Governing rule from the brief: **motion serves the work and the message — never spectacle.** Every animation below earns its place against the 15-second test, and every one has a `prefers-reduced-motion` fallback.

@@ -10,7 +10,7 @@ Dubai).
 | Folder | What it is |
 |---|---|
 | [`website/`](website) | The Next.js site — see its [README](website/README.md) for setup |
-| [`docs/`](docs) | Design & strategy documents (brief, design system, IA, motion, tech architecture, roadmap) |
+| [`docs/`](docs) | [`as-built.md`](docs/as-built.md) describes the site as it stands. The rest are pre-build planning documents, kept for the reasoning and banner-marked where superseded. |
 | [`assets/`](assets) | Source-of-truth media (photos, films, logos) — synced into the site at build time, see its [README](assets/README.md) |
 | [`resume/`](resume) | CV PDFs — the newest one is served by the site at `/Rahul-Jakhar-CV.pdf` |
 | [`brand/`](brand) | Brand master files (logo originals) |

@@ -1,5 +1,10 @@
 # Creative Brief — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> Still current as the **business brief**: the audience, the goal, the verified facts and the ground rule that no number ships without a source. Where it describes visual direction (a black/white/gold palette), the build has moved on.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > **Status:** ✅ Approved — single source of truth for all subsequent phases. No design or build work proceeds beyond this brief without explicit approval to continue.
 
 ---

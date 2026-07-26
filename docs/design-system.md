@@ -1,5 +1,10 @@
 # Design System — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> **Superseded.** Tokens, typefaces and the component inventory here predate the rebuild. The live token set is `website/src/app/globals.css`; the live components are `website/src/components/`.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to [`creative-direction.md`](creative-direction.md). Translates the chosen direction — **"The Director's Cut" (work-first cinema with editorial restraint)** — into concrete, implementable design tokens, plus a complete component inventory. Values are specified as design intent; exact tooling (CSS variables, Tailwind config, etc.) is finalized at implementation per [`technical-architecture.md`](technical-architecture.md).
 >
 > Naming convention is tool-agnostic (semantic tokens). All tokens assume a **dark-first** system; there is no light mode in v1.
