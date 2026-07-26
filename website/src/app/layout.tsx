@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { site } from "@/content/site";
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Header } from "@/components/chrome/Header";
 import { Footer } from "@/components/chrome/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -119,6 +120,7 @@ export default function RootLayout({
         <Footer />
         {/* Privacy-respecting, cookieless analytics (active on Vercel) */}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
