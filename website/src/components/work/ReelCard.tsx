@@ -97,7 +97,7 @@ export function ReelCard({
         <div
           className={cn(
             "relative aspect-[9/16] w-full overflow-hidden rounded-[var(--radius-md)] border border-[var(--color-line)]",
-            "transition-[transform,border-color] duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+            "transition-[transform,border-color] duration-[var(--dur-base)] ease-[var(--ease-cine)]",
             "group-hover:-translate-y-2 group-hover:border-[var(--color-line-strong)]",
             "group-focus-visible:-translate-y-2 group-focus-visible:border-[var(--color-line-strong)]",
           )}
@@ -115,7 +115,7 @@ export function ReelCard({
               tabIndex={-1}
               onPlaying={() => setPlaying(true)}
               className={cn(
-                "absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "absolute inset-0 h-full w-full object-cover transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-cine)]",
                 playing ? "opacity-100" : "opacity-0",
               )}
               {...(armed && item.videoUrl ? { src: item.videoUrl } : {})}
@@ -131,7 +131,7 @@ export function ReelCard({
           {item.coverUrl && (
             <div
               className={cn(
-                "absolute inset-x-[12%] bottom-[22%] top-[9%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+                "absolute inset-x-[12%] bottom-[22%] top-[9%] transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-cine)]",
                 playing ? "opacity-0" : "opacity-100",
               )}
               style={
@@ -164,7 +164,7 @@ export function ReelCard({
           <div
             aria-hidden="true"
             className={cn(
-              "absolute inset-x-0 bottom-0 h-[55%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "absolute inset-x-0 bottom-0 h-[55%] transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-cine)]",
               playing ? "opacity-100" : "opacity-45",
             )}
             style={{
@@ -175,7 +175,7 @@ export function ReelCard({
           <div
             aria-hidden="true"
             className={cn(
-              "absolute inset-x-0 top-0 h-[24%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "absolute inset-x-0 top-0 h-[24%] transition-opacity duration-[var(--dur-slow)] ease-[var(--ease-cine)]",
               playing ? "opacity-100" : "opacity-40",
             )}
             style={{
@@ -200,13 +200,11 @@ export function ReelCard({
           {/* The rule draws in as the frame wakes. */}
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
+            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-slow)] ease-[var(--ease-cine)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
           />
 
-          {/* Play affordance. The format label that used to sit
-              opposite it is gone — the section's slate line already
-              states 9:16 once, and repeating it on all four frames was
-              noise on top of the artwork. */}
+          {/* Play affordance. A "9:16" label used to sit opposite it;
+              it was noise on top of the artwork, repeated four times. */}
           <div className="absolute inset-x-0 top-0 flex items-center justify-end p-4 md:p-5">
             <span
               aria-hidden="true"

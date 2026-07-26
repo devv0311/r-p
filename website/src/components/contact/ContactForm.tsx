@@ -215,7 +215,7 @@ function FieldShell({
             error ? "bg-[var(--color-err)]" : "bg-[var(--color-line-strong)]",
           )}
         />
-        <span className="absolute inset-0 block origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-focus-within:scale-x-100" />
+        <span className="absolute inset-0 block origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-cine)] group-focus-within:scale-x-100" />
       </span>
 
       {error && (

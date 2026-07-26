@@ -1,51 +1,48 @@
 @import "tailwindcss";
 
 /* ============================================================
-   DESIGN TOKENS — "BLUE HOUR"
-   The palette is taken from the light in the work itself: a
-   luxury property shot at dusk. Cool blue-black shadows, a
-   limestone/bone neutral for text, deep dusk-blue atmosphere,
-   and one warm sodium accent that behaves like interior light
-   spilling out of a window. Gold is a jeweller's idea of
-   luxury; sodium light is an architectural one.
+   DESIGN TOKENS
+   Every value the interface is allowed to use. If a component
+   needs a colour, a duration or a curve, it comes from here.
 
-   Three typographic voices:
-     Newsreader    — display. Editorial serif, readable on dark.
-     Archivo       — body/UI. Grotesque workhorse, quiet.
-     JetBrains Mono— data. Metrics, formats, specs, indices.
+   Colour: a cool near-black room lit by one warm source. The
+   accent is sodium, the light that spills out of a window at
+   dusk, which is the light this work is actually shot in. Gold
+   is a jeweller's idea of luxury; sodium is an architectural
+   one. There is exactly one accent, and no second hue.
+
+   Type, three voices:
+     Newsreader     display. Editorial serif, readable on dark.
+     Archivo        body and UI. A quiet grotesque.
+     JetBrains Mono data. Metrics, labels, specs.
+
+   Motion: one curve, four durations. Nothing overshoots.
    ============================================================ */
 @theme {
-  /* --- Surface (cool, never neutral black) --- */
-  --color-void: #08080a;
-  --color-night: #101012;
-  --color-slate: #141822;
-  --color-slate-2: #1c2130;
+  /* --- Surface. Cool, never neutral black --- */
+  --color-void: #08080a; /* page */
+  --color-night: #101012; /* raised: hover fills, panels */
+  --color-slate: #141822; /* highest: the skip link */
 
-  /* --- Ink (limestone / travertine) --- */
+  /* --- Ink. Limestone, not white --- */
   --color-bone: #efebe3;
-  --color-bone-soft: #a5a9b4; /* cool grey — dusk shadow, not warm grey */
-  /* Lightened from #6f7583, which measured 4.34:1 on --void and so
-     failed AA. This tier ended up carrying real content — "Preferred
-     for roles", the strip's tap/point hint — not just decoration, so
-     it has to clear 4.5:1. Now 4.79:1. */
+  --color-bone-soft: #a5a9b4; /* body copy, secondary labels */
+  /* Lightened from #6f7583, which measured 4.34:1 on --void and
+     so failed AA. This tier carries real content ("Preferred for
+     roles", channel subtitles), not just decoration, so it has to
+     clear 4.5:1. Now 4.79:1. */
   --color-bone-mute: #767c8a;
 
   /* --- Rules --- */
   --color-line: rgba(233, 229, 221, 0.11);
   --color-line-strong: rgba(233, 229, 221, 0.24);
 
-  /* --- Sodium: interior light at dusk (the accent) --- */
-  --color-sodium: #f0b968; /* large / non-text */
-  --color-sodium-text: #f3c77f; /* small text on void — AA+ */
+  /* --- Sodium. The one accent --- */
+  --color-sodium: #f0b968; /* fills and rules, never small text */
+  --color-sodium-text: #f3c77f; /* small text on void, AA+ */
   --color-sodium-dim: rgba(240, 185, 104, 0.38);
 
-  /* --- Dusk: the sky behind the building --- */
-  --color-dusk: #2e3d5c;
-  --color-dusk-deep: #1b2438;
-  --color-ember: #c05e2e; /* last light — used once, sparingly */
-
   /* --- State --- */
-  --color-ok: #86bd6f;
   --color-err: #e0705a;
 
   /* --- Type --- */
@@ -53,8 +50,7 @@
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
 
-  /* --- Radius: architectural, near-sharp --- */
-  --radius-none: 0px;
+  /* --- Radius. Architectural, near-sharp --- */
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-pill: 999px;
@@ -67,17 +63,12 @@
   --container-max: 1560px;
   --gutter: 1.25rem;
 
-  /* --- Motion: slow, weighted, no overshoot ---
-     Every curve below decelerates into rest. Nothing springs
-     past its target — this is a dolly move, not a bounce. */
-  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1); /* the house curve */
-  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
-  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-tap: 180ms;
+  /* --- Motion. Mirrors components/motion/ease.ts: the same curve
+     and the same clock, for the CSS half of the system --- */
+  --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 320ms;
   --dur-base: 560ms;
   --dur-slow: 900ms;
-  --dur-title: 1200ms;
 }
 
 @media (min-width: 768px) {
@@ -102,8 +93,10 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  /* Lenis owns scrolling. Native smooth scroll is set only as the
-     no-JS / reduced-motion fallback, below. */
+  /* Lenis owns scrolling, so no `scroll-behavior` here. Without JS the
+     <noscript> block in layout.tsx restores the native smooth version;
+     under reduced motion the block at the foot of this file forces it
+     back to `auto`. */
   scroll-padding-top: 6rem;
 }
 
@@ -226,8 +219,8 @@ svg {
 
 /* ============================================================
    ATMOSPHERE
-   Static grain + a fixed dusk gradient. Both are painted once
-   and never animated — atmosphere should cost nothing.
+   A static grain and a fixed light. Both are painted once and
+   never animated: atmosphere should cost nothing per frame.
    ============================================================ */
 .grain {
   pointer-events: none;
@@ -241,12 +234,11 @@ svg {
 }
 
 /* The room light.
-   This replaced a dusk-blue wash that gave the whole page a navy
-   cast. The lighting is now neutral — a soft charcoal falloff top
-   to bottom — lifted only by a very low, very wide sodium glow at
-   the floor, the same warm light the hero is graded around. Fixed,
-   so the page moves through one consistent lighting setup instead
-   of carrying a gradient with it. */
+   A neutral charcoal falloff top to bottom, lifted only by a very
+   low, very wide sodium glow at the floor: the same warm source the
+   hero is graded around. Fixed rather than scrolled, so the page
+   travels through one consistent lighting setup instead of dragging
+   a gradient along with it. */
 .horizon {
   pointer-events: none;
   position: fixed;

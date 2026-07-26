@@ -15,7 +15,8 @@ export const setLenis = (next: Lenis | null) => {
   instance = next;
 };
 
-export const getLenis = () => instance;
+/** Internal. `lockScroll` is the only supported way to reach it. */
+const getLenis = () => instance;
 
 /** Freeze/unfreeze page scroll, with or without Lenis running. */
 export function lockScroll(locked: boolean) {

@@ -21,7 +21,7 @@ import "./globals.css";
  *                 screens.
  *  Archivo      — body and UI. A quiet grotesque that sits under a
  *                 serif without competing with it.
- *  JetBrains Mono — data. Metrics, formats, slate lines, labels.
+ *  JetBrains Mono — data. Metrics, labels, specs.
  */
 const newsreader = Newsreader({
   subsets: ["latin"],
@@ -90,9 +90,6 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The pre-paint script below adds `.js` before hydration, so React
-      // must not compare the server and client class lists.
-      suppressHydrationWarning
       className={`${newsreader.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
       <head>

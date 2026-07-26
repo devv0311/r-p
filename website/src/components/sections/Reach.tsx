@@ -34,7 +34,7 @@ export function Reach() {
                 {metric.href && (
                   <span
                     aria-hidden="true"
-                    className="text-[var(--color-bone-mute)] transition-[color,transform] duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0.5 group-hover:text-[var(--color-sodium-text)]"
+                    className="text-[var(--color-bone-mute)] transition-[color,transform] duration-[var(--dur-base)] ease-[var(--ease-cine)] group-hover:translate-x-0.5 group-hover:text-[var(--color-sodium-text)]"
                   >
                     ↗
                   </span>

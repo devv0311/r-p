@@ -56,7 +56,7 @@ export function Button({
       <span
         aria-hidden="true"
         className={cn(
-          "absolute inset-0 -z-1 origin-bottom scale-y-0 transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+          "absolute inset-0 -z-1 origin-bottom scale-y-0 transition-transform duration-[var(--dur-base)] ease-[var(--ease-cine)]",
           "group-hover:scale-y-100 group-focus-visible:scale-y-100",
           isPrimary ? "bg-[var(--color-sodium)]" : "bg-[var(--color-bone)]",
         )}
@@ -67,7 +67,7 @@ export function Button({
           size={15}
           weight={ICON_WEIGHT}
           aria-hidden
-          className="relative transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-focus-visible:translate-x-1"
+          className="relative transition-transform duration-[var(--dur-base)] ease-[var(--ease-cine)] group-hover:translate-x-1 group-focus-visible:translate-x-1"
         />
       )}
     </>

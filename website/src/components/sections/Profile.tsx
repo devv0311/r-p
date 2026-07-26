@@ -36,7 +36,7 @@ export function Profile() {
   return (
     <Section id="profile" label="Profile">
       <SectionHead
-        lines={["From real estate", "floors to the lens."]}
+        lines={[...site.about.headingLines]}
         className="mb-14 md:mb-20"
       />
 

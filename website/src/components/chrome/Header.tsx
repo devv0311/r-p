@@ -93,7 +93,7 @@ export function Header() {
         <Container>
           <div
             className={cn(
-              "relative flex items-center justify-between gap-6 transition-[padding] duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)]",
+              "relative flex items-center justify-between gap-6 transition-[padding] duration-[var(--dur-base)] ease-[var(--ease-cine)]",
               // The masthead carries a 52px mark, so padding is what keeps
               // the bar under the 80px ceiling: 52 + 2x14 = 80 at rest,
               // 52 + 2x10 = 72 once it settles.

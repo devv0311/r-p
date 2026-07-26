@@ -57,7 +57,8 @@ export const site = {
 
   // About — the story, plus a verified fact ledger (résumé-sourced).
   about: {
-    heading: "From real estate floors to the lens.",
+    // Split for the masked title rise, same convention as the hero.
+    headingLines: ["From real estate", "floors to the lens."],
     paragraphs: [
       "I started in my family's real estate business, learning what makes a buyer fall for a home long before I picked up a camera.",
       "That instinct drives everything I shoot. Every audience I run, I grew myself, and I turn properties into films people don't scroll past.",
@@ -139,11 +140,6 @@ export const site = {
   cta: {
     primary: { label: "Get in touch", href: "#contact" },
   },
-
-  // Modular, content-gated slots. Empty = section hidden.
-  featuredVideo: null as null | { youtubeId: string; title: string; note: string },
-  brands: [] as string[],
-  testimonials: [] as { quote: string; name: string; role: string }[],
 } as const;
 
 export type Site = typeof site;

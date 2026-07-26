@@ -44,7 +44,7 @@ export function Footer() {
               size={14}
               weight={ICON_WEIGHT}
               aria-hidden
-              className="transition-transform duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1"
+              className="transition-transform duration-[var(--dur-base)] ease-[var(--ease-cine)] group-hover:-translate-y-1"
             />
           </a>
         </div>

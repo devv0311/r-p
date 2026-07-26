@@ -96,7 +96,7 @@ export function Contact() {
                   </span>
                   <span
                     aria-hidden="true"
-                    className="ml-auto text-[var(--color-bone-mute)] transition-[color,transform] duration-[var(--dur-base)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1 group-hover:text-[var(--color-bone)]"
+                    className="ml-auto text-[var(--color-bone-mute)] transition-[color,transform] duration-[var(--dur-base)] ease-[var(--ease-cine)] group-hover:translate-x-1 group-hover:text-[var(--color-bone)]"
                   >
                     →
                   </span>

@@ -14,6 +14,7 @@ export type Ratio = "16:9" | "4:5" | "9:16" | "21:9";
 export type WorkDetail = { label: string; value: string };
 
 export type WorkItem = {
+  /** Also the asset key: assets/videos/work/<id>.mp4, <id>-cover.png. */
   id: string;
   title: string;
   developer: string;
@@ -26,8 +27,6 @@ export type WorkItem = {
   description: string;
   /** Developer · Role · Content · Objective · Outcome (outcome optional). */
   details: WorkDetail[];
-  /** deferred: real asset src activates playback (seam) */
-  videoSrc?: string;
   /**
    * Optional downward nudge for the cover art, as a CSS length.
    *

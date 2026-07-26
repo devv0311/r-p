@@ -30,6 +30,9 @@ website/.claude/
 .DS_Store
 Thumbs.db
 
+# Browser-automation artifacts (screenshots, console logs)
+.playwright-mcp/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

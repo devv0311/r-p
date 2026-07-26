@@ -5,7 +5,7 @@ export const alt = `${site.name}, ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** Dynamic social-share card — same blue-hour grade as the site. */
+/** Dynamic social-share card, graded to match the site. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (

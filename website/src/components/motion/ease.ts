@@ -1,26 +1,24 @@
 /**
- * The motion vocabulary — one file so every component moves on the
- * same curves.
+ * The motion vocabulary. One file, so every component moves on the
+ * same curve and the same clock.
  *
- * House rule: nothing overshoots. Every curve here decelerates into
- * rest, because the reference is a camera move (dolly, crane, rack
- * focus), not a spring. Springs are deliberately absent.
+ * House rule: nothing overshoots. The curve decelerates into rest,
+ * because the reference is a camera move (dolly, crane, rack focus),
+ * not a spring. Springs are deliberately absent.
  */
 
-/** The house curve — expo-out. Fast commit, long settle. */
+/** The house curve: expo-out. Fast commit, long settle. */
 export const CINE = [0.16, 1, 0.3, 1] as const;
 
-/** Softer out — for small, frequent moves (hover, nudges). */
-export const SOFT = [0.33, 1, 0.68, 1] as const;
-
-/** Symmetrical — for things that travel both ways (open/close). */
-export const INOUT = [0.65, 0, 0.35, 1] as const;
-
+/** Durations in seconds. Every animated value picks one of these. */
 export const DUR = {
-  tap: 0.18,
+  /** Hovers and small state flips. */
   fast: 0.32,
+  /** The default: wipes, crossfades, colour changes. */
   base: 0.56,
+  /** Scroll reveals, and anything travelling a visible distance. */
   slow: 0.9,
+  /** The masked title rise. */
   title: 1.0,
 } as const;
 

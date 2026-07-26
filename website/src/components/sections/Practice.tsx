@@ -35,9 +35,9 @@ export function Practice() {
               <h3 className="display flex items-baseline gap-4 text-[clamp(1.5rem,3vw,2.375rem)]">
                 <span
                   aria-hidden="true"
-                  className="inline-block h-px w-0 shrink-0 self-center bg-[var(--color-sodium)] transition-[width] duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-8"
+                  className="inline-block h-px w-0 shrink-0 self-center bg-[var(--color-sodium)] transition-[width] duration-[var(--dur-slow)] ease-[var(--ease-cine)] group-hover:w-8"
                 />
-                <span className="transition-transform duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
+                <span className="transition-transform duration-[var(--dur-slow)] ease-[var(--ease-cine)] group-hover:translate-x-1">
                   {service.title}
                 </span>
               </h3>

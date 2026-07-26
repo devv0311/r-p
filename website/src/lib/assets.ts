@@ -2,25 +2,24 @@ import { ASSET_FILES, RESUME_HREF } from "@/generated/assets";
 import { workItems, type WorkItem } from "@/content/work";
 
 /**
- * Asset resolution — the repo-level `assets/` folder is the single source of
- * truth for real photography, video and logos. `scripts/sync-assets.mjs`
+ * Asset resolution. The repo-level `assets/` folder is the single source of
+ * truth for real photography and video. `scripts/sync-assets.mjs`
  * (predev/prebuild) mirrors it into `public/assets` and emits the manifest
  * imported here, so resolution is pure data — no runtime/bundled `fs`.
  *
  * Convention (drop a file, it appears; else graded placeholder is kept):
  *   Hero video    assets/videos/hero.{mp4,webm,mov}
- *   Hero poster   assets/images/hero.{avif,webp,jpg,png}
+ *   Reach reel    assets/videos/reach.{…} + assets/images/reach.{…}
  *   Portrait      assets/images/portrait.{…}
- *   Work still    assets/images/work/<work-id>.{…}
+ *   Masthead mark assets/images/logo.{svg,webp,png,…}
  *   Work film     assets/videos/work/<work-id>.{mp4,webm,mov}
- *   Brand logos   assets/logos/*.{svg,png,webp}
+ *   Work cover    assets/images/work/<work-id>-cover.{…}
  *
  * Run `npm run build` after changing assets (home is statically prerendered).
  */
 
 const IMG_EXTS = ["avif", "webp", "jpg", "jpeg", "png"];
 const VIDEO_EXTS = ["mp4", "webm", "mov", "m4v"];
-const LOGO_EXTS = ["svg", "webp", "png", "jpg", "jpeg"];
 
 const PRESENT = new Set(ASSET_FILES);
 
@@ -36,7 +35,6 @@ function firstUrl(dir: string, base: string, exts: string[]): string | null {
 }
 
 export const heroVideo = () => firstUrl("videos", "hero", VIDEO_EXTS);
-export const heroPoster = () => firstUrl("images", "hero", IMG_EXTS);
 
 /** Reach section reel — a 9:16 clip beside the audience metrics.
  *  Drop assets/videos/reach.{mp4,webm,mov,m4v}; poster assets/images/reach.{…}. */
@@ -76,21 +74,3 @@ export function resolveWorkItems(): ResolvedWorkItem[] {
   }));
 }
 
-export type BrandLogo = { src: string; name: string };
-
-/** Every image in assets/logos, alphabetized; filename → readable name. */
-export function brandLogos(): BrandLogo[] {
-  return ASSET_FILES.filter(
-    (f) =>
-      f.startsWith("logos/") &&
-      LOGO_EXTS.includes(f.split(".").pop()?.toLowerCase() ?? ""),
-  ).map((f) => {
-    const base = f.slice("logos/".length).replace(/\.[^.]+$/, "");
-    return {
-      src: `/assets/${f}`,
-      name: base
-        .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase()),
-    };
-  });
-}
