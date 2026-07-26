@@ -134,6 +134,11 @@ export function ReelCard({
                 "absolute inset-x-[12%] bottom-[22%] top-[9%] transition-opacity duration-[var(--dur-slow)] ease-[cubic-bezier(0.16,1,0.3,1)]",
                 playing ? "opacity-0" : "opacity-100",
               )}
+              style={
+                item.coverNudge
+                  ? { transform: `translateY(${item.coverNudge})` }
+                  : undefined
+              }
             >
               <Image
                 src={item.coverUrl}

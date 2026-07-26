@@ -22,12 +22,23 @@ const CARD_W = "38.25svh";
 /** gap-6 */
 const GAP = "1.5rem";
 /**
- * Dwell at the end of the travel. Without it the section unpinned on
- * the exact frame the last card finished arriving, so the page lurched
- * onward the moment you'd seen it. This is extra scroll distance during
- * which the strip holds still, fully revealed, before releasing.
+ * Dwell at the end of the travel, as a fraction of the travel itself.
+ * Without it the section unpinned on the exact frame the last card
+ * finished arriving, so the page lurched onward the moment you'd seen
+ * it. This is extra scroll during which the strip holds still, fully
+ * revealed, before releasing.
+ *
+ * It is a ratio rather than a viewport length for one reason: the
+ * playhead has to finish exactly when the strip stops moving. Both the
+ * transform and the playhead are driven by `min(1, p * SPAN)`, so the
+ * relationship only holds if the total span is a known multiple of the
+ * travel. As a `vh` value it was not, and the playhead ran on the
+ * section's full scroll instead: the last card landed with the bar only
+ * halfway across, then the remaining half filled while nothing moved.
  */
-const HOLD = "55vh";
+const HOLD_RATIO = 0.45;
+/** Scroll span as a multiple of the travel: the move, then the dwell. */
+const SPAN = 1 + HOLD_RATIO;
 
 type CardRenderer = (
   item: ResolvedWorkItem,
@@ -145,10 +156,9 @@ function PinnedStrip({
     target: outerRef,
     offset: ["start 6%", "end end"],
   });
-  // Unitless 0→1, handed to CSS so the transform can be expressed
-  // against the same authored geometry as the height.
+  // Unitless 0→1, handed to CSS so the transform and the playhead can
+  // both be expressed against the same authored geometry as the height.
   const progressUnit = useTransform(scrollYProgress, [0, 1], [0, 1]);
-  const progress = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
 
   const developers = new Set(items.map((item) => item.developer)).size;
 
@@ -158,24 +168,32 @@ function PinnedStrip({
       style={
         {
           "--strip-travel": travel,
-          "--strip-hold": HOLD,
-          // The section is taller than the travel by exactly the hold.
-          height: "calc(100svh + var(--strip-travel) + var(--strip-hold))",
+          "--strip-span": SPAN,
+          // The section is taller than the travel by exactly the dwell.
+          height: `calc(100svh + (var(--strip-travel) * ${SPAN}))`,
         } as React.CSSProperties
       }
       className="relative"
     >
-      <div className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[80px]">
-        <motion.div
+      {/* The progress variable lives on the sticky container, not on the
+          track, because the playhead is the track's *sibling*: set on the
+          track it would not inherit down to the bar, `min()` would take an
+          invalid operand, the whole declaration would be dropped and the
+          bar would sit at its auto width of 100% from the first frame.
+          One ancestor, two readers, guaranteed in step. */}
+      <motion.div
+        style={{ "--strip-p": progressUnit } as React.CSSProperties}
+        className="sticky top-0 flex h-[100svh] flex-col justify-center overflow-hidden pt-[80px]"
+      >
+        <div
           style={
             {
-              "--strip-p": progressUnit,
-              // Progress now spans travel + hold, so the transform is
-              // clamped to the travel with min(). The strip reaches the
-              // last card, then simply stops while the remaining scroll
-              // is spent — still pinned, nothing moving.
+              // `min(1, p * span)` is the single source of truth for how
+              // far along the strip is. It reaches 1 when the last card
+              // lands, then holds while the dwell is spent. The playhead
+              // below reads the identical expression.
               transform:
-                "translate3d(calc(-1 * min(var(--strip-travel), var(--strip-p) * (var(--strip-travel) + var(--strip-hold)))), 0, 0)",
+                "translate3d(calc(-1 * var(--strip-travel) * min(1, var(--strip-p) * var(--strip-span))), 0, 0)",
             } as React.CSSProperties
           }
           className="flex w-max items-center gap-6 px-[var(--gutter)] will-change-transform"
@@ -196,16 +214,19 @@ function PinnedStrip({
           </div>
 
           {items.map((item, index) => card(item, index, "strip"))}
-        </motion.div>
+        </div>
 
-        {/* Playhead — how far through the strip you are. */}
+        {/* Playhead. Same expression as the transform above, so it is
+            full at the exact moment the last frame arrives. */}
         <div className="mx-[var(--gutter)] mt-10 h-px bg-[var(--color-line)]">
-          <motion.div
-            style={{ width: progress }}
+          <div
             className="h-px bg-[var(--color-sodium)]"
+            style={{
+              width: "calc(100% * min(1, var(--strip-p) * var(--strip-span)))",
+            }}
           />
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

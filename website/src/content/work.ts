@@ -28,6 +28,16 @@ export type WorkItem = {
   details: WorkDetail[];
   /** deferred: real asset src activates playback (seam) */
   videoSrc?: string;
+  /**
+   * Optional downward nudge for the cover art, as a CSS length.
+   *
+   * Every cover is drawn centred in its own 2:3 canvas, but a short
+   * wide mark and a tall mark do not read as equally centred once the
+   * caption occupies the bottom of the frame: the wide one looks high
+   * because nothing sits beneath it. This corrects that per asset
+   * rather than shifting all four.
+   */
+  coverNudge?: string;
 };
 
 /** Graded, premium mood frames — warm/cool variations within the palette. */
@@ -102,6 +112,8 @@ export const workItems: WorkItem[] = [
     category: "Ultra Luxury Residences",
     ratio: "9:16",
     poster: poster.gold,
+    // A single-line wordmark, so it reads high against the other three.
+    coverNudge: "9%",
     description:
       "Developed premium visual content for The Edition by Smartworld, producing cinematic property films and reels that showcased its luxury 3 BHK, 4 BHK, and penthouse residences.",
     details: [

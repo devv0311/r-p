@@ -1,5 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
-import { ProofBar } from "@/components/sections/ProofBar";
+import { Credits } from "@/components/sections/Credits";
 import { Work } from "@/components/sections/Work";
 import { Reach } from "@/components/sections/Reach";
 import { Practice } from "@/components/sections/Practice";
@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <ProofBar />
+      <Credits />
       <Work />
       <Reach />
       <Practice />
