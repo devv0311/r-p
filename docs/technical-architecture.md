@@ -1,5 +1,10 @@
 # Technical Architecture — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> Mostly current on stack and seams (content model, asset convention, email seam). Component names and some decisions predate the rebuild.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to [`brief.md`](brief.md) and [`design-system.md`](design-system.md).
 >
 > **Structured per the project's technology-agnostic principle.** Part A defines the **durable architecture and required capabilities** — the decisions that should hold regardless of which library wins. Part B lists **recommended implementations to finalize immediately before implementation**, with trade-offs and decision criteria. Nothing in Part B is locked now; tools are chosen against the then-current landscape unless an architectural reason compels an earlier commitment.

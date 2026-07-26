@@ -2,24 +2,39 @@
 
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
-import { cn } from "@/lib/cn";
+import { motion } from "motion/react";
+import { usePrefersReducedMotion } from "@/lib/useMediaQuery";
+import { CINE, DUR } from "@/components/motion/ease";
+import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
+import { cn } from "@/lib/cn";
 
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 type Status = "idle" | "submitting" | "success" | "error";
 
 const isEmail = (v: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
 
-const fieldBase =
-  "w-full rounded-sm border bg-transparent px-4 py-3 text-[0.95rem] text-[var(--color-ink)] placeholder:text-[var(--color-ink-mute)] transition-colors duration-[240ms] outline-none focus-visible:border-[var(--color-gold-text)]";
-
+/**
+ * Contact form.
+ *
+ * Fields are set as ruled lines rather than boxes — closer to a form
+ * on paper, and it keeps the section free of the six rounded
+ * rectangles that make every contact section look alike. The rule
+ * under the active field draws in sodium; that is the entire
+ * interaction.
+ *
+ * The wiring is deliberately conservative: same field names, same
+ * honeypot, same endpoint, same client + server validation. Nothing
+ * here depends on animation, so nothing here can be broken by it.
+ */
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [formError, setFormError] = useState<string | null>(null);
   const successRef = useRef<HTMLDivElement>(null);
+  const reduce = usePrefersReducedMotion();
 
-  /* Move focus to the confirmation so success is announced (SR) and the
+  /* Move focus to the confirmation so success is announced, and the
      keyboard user isn't dropped on <body> when the form unmounts. */
   useEffect(() => {
     if (status === "success") successRef.current?.focus();
@@ -44,10 +59,10 @@ export function ContactForm() {
     const clientErrors = validate(fd);
     setErrors(clientErrors);
     if (Object.keys(clientErrors).length) {
-      // Derive the target from the just-computed errors (the DOM hasn't
-      // re-rendered yet, so querying [aria-invalid] here would be stale).
+      // Derive the target from the just-computed errors — the DOM
+      // hasn't re-rendered, so querying [aria-invalid] would be stale.
       const first = (["name", "email", "message"] as const).find(
-        (k) => clientErrors[k],
+        (key) => clientErrors[key],
       );
       if (first) document.getElementById(first)?.focus();
       return;
@@ -76,115 +91,139 @@ export function ContactForm() {
   }
 
   if (status === "success") {
+    const linkedin = site.socials.find((s) => s.platform === "linkedin");
     return (
-      <div
+      <motion.div
         ref={successRef}
         tabIndex={-1}
         role="status"
-        className="rounded-md border border-[var(--color-line)] bg-[var(--color-raised)] p-8"
+        initial={reduce ? { opacity: 0 } : { opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: DUR.base, ease: CINE }}
+        className="rounded-[var(--radius-md)] border border-[var(--color-line)] bg-[var(--color-night)] p-8"
       >
-        <p className="mb-2 text-[var(--color-gold-text)]">
-          Message sent. Thank you.
+        <p className="display mb-3 text-[1.5rem] text-[var(--color-sodium-text)]">
+          Message sent.
         </p>
-        <p className="text-[0.95rem] text-[var(--color-ink-soft)]">
-          I&apos;ll reply from my inbox shortly. You can also reach me on{" "}
+        <p className="text-[0.9375rem] leading-[1.7] text-[var(--color-bone-soft)]">
+          It lands in my inbox and I reply from there. If it&apos;s urgent,{" "}
           <a
-            className="text-[var(--color-ink)] underline underline-offset-4"
-            href={site.socials.find((s) => s.platform === "linkedin")?.href}
+            className="link-draw text-[var(--color-bone)]"
+            href={linkedin?.href}
             target="_blank"
             rel="noopener noreferrer"
           >
             LinkedIn
-          </a>
-          .
+          </a>{" "}
+          is faster.
         </p>
-      </div>
+      </motion.div>
     );
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-5">
-      {/* Honeypot — hidden from users, bots fill it */}
-      <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-8">
+      {/* Honeypot — hidden from people, filled by bots. */}
+      <div
+        aria-hidden="true"
+        className="absolute left-[-9999px] h-0 w-0 overflow-hidden"
+      >
         <label htmlFor="company_url">Company URL</label>
-        <input id="company_url" name="company_url" tabIndex={-1} autoComplete="off" />
+        <input
+          id="company_url"
+          name="company_url"
+          tabIndex={-1}
+          autoComplete="off"
+        />
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         <Field id="name" label="Name" error={errors.name} required />
         <Field id="company" label="Company" />
       </div>
       <Field id="email" label="Email" type="email" error={errors.email} required />
 
-      <div>
-        <FieldLabel htmlFor="message" label="Message" required />
+      <FieldShell id="message" label="Message" error={errors.message} required>
         <textarea
           id="message"
           name="message"
           rows={4}
           aria-invalid={errors.message ? "true" : undefined}
           aria-describedby={errors.message ? "message-error" : undefined}
-          className={cn(
-            fieldBase,
-            "resize-y",
-            errors.message
-              ? "border-[var(--color-error)]"
-              : "border-[var(--color-line)] hover:border-[var(--color-line-strong)]",
-          )}
+          aria-required="true"
+          className="w-full resize-y bg-transparent pb-3 text-[1rem] text-[var(--color-bone)] placeholder:text-[var(--color-bone-mute)]"
         />
-        {errors.message && <FieldError id="message-error">{errors.message}</FieldError>}
-      </div>
+      </FieldShell>
 
       {formError && (
-        <p role="alert" className="text-[0.875rem] text-[var(--color-error)]">
+        <p role="alert" className="text-[0.875rem] text-[var(--color-err)]">
           {formError}
         </p>
       )}
 
-      <button
+      <Button
         type="submit"
+        variant="primary"
+        withArrow={status !== "submitting"}
         disabled={status === "submitting"}
-        className={cn(
-          "group inline-flex items-center justify-center gap-2.5 self-start rounded-md border border-[var(--color-line-strong)] px-7 py-4 font-[family-name:var(--font-mono)] text-[0.75rem] font-medium uppercase tracking-[0.14em] transition-colors duration-[240ms]",
-          "hover:bg-[var(--color-ink)] hover:text-[var(--color-base)] disabled:opacity-60 disabled:hover:bg-transparent disabled:hover:text-[var(--color-ink)]",
-        )}
+        className="self-start"
       >
         {status === "submitting" ? "Sending…" : "Send message"}
-        {status !== "submitting" && (
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" className="transition-transform duration-[240ms] group-hover:translate-x-1">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        )}
-      </button>
+      </Button>
     </form>
   );
 }
 
-function FieldLabel({
-  htmlFor,
+/**
+ * A ruled field. The static hairline sits under the control; a sodium
+ * rule scales in over it on focus, which is why the label, the rule
+ * and the error can all share one container without fighting.
+ */
+function FieldShell({
+  id,
   label,
+  error,
   required,
+  children,
 }: {
-  htmlFor: string;
+  id: string;
   label: string;
+  error?: string;
   required?: boolean;
+  children: React.ReactNode;
 }) {
   return (
-    <label
-      htmlFor={htmlFor}
-      className="kicker mb-2.5 block"
-    >
-      {label}
-      {required && <span className="text-[var(--color-gold-text)]"> *</span>}
-    </label>
-  );
-}
+    <div className="group relative">
+      <label htmlFor={id} className="data mb-2 block">
+        {label}
+        {required && (
+          <span className="text-[var(--color-sodium-text)]" aria-hidden="true">
+            {" "}
+            *
+          </span>
+        )}
+      </label>
 
-function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
-  return (
-    <p id={id} className="mt-2 text-[0.8125rem] text-[var(--color-error)]">
       {children}
-    </p>
+
+      {/* Both rules share one box, so the sodium rule always lands on
+          the static hairline — never on the error text below it. */}
+      <span aria-hidden="true" className="relative block h-px w-full">
+        <span
+          className={cn(
+            "absolute inset-0 block",
+            error ? "bg-[var(--color-err)]" : "bg-[var(--color-line-strong)]",
+          )}
+        />
+        <span className="absolute inset-0 block origin-left scale-x-0 bg-[var(--color-sodium)] transition-transform duration-[var(--dur-base)] ease-[var(--ease-cine)] group-focus-within:scale-x-100" />
+      </span>
+
+      {error && (
+        <p id={`${id}-error`} className="mt-2.5 text-[0.8125rem] text-[var(--color-err)]">
+          {error}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -202,23 +241,22 @@ function Field({
   required?: boolean;
 }) {
   return (
-    <div>
-      <FieldLabel htmlFor={id} label={label} required={required} />
+    <FieldShell id={id} label={label} error={error} required={required}>
       <input
         id={id}
         name={id}
         type={type}
-        autoComplete={id === "email" ? "email" : id === "name" ? "name" : "organization"}
+        autoComplete={
+          id === "email" ? "email" : id === "name" ? "name" : "organization"
+        }
         aria-invalid={error ? "true" : undefined}
         aria-describedby={error ? `${id}-error` : undefined}
-        className={cn(
-          fieldBase,
-          error
-            ? "border-[var(--color-error)]"
-            : "border-[var(--color-line)] hover:border-[var(--color-line-strong)]",
-        )}
+        aria-required={required ? "true" : undefined}
+        /* min-h-11: a ruled field is a thin field, and these were 36px
+           tall on a phone. The label above gives back the 8px so the
+           section's rhythm is unchanged. */
+        className="w-full min-h-11 bg-transparent pb-3 text-[1rem] text-[var(--color-bone)] placeholder:text-[var(--color-bone-mute)]"
       />
-      {error && <FieldError id={`${id}-error`}>{error}</FieldError>}
-    </div>
+    </FieldShell>
   );
 }

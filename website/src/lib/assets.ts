@@ -2,25 +2,25 @@ import { ASSET_FILES, RESUME_HREF } from "@/generated/assets";
 import { workItems, type WorkItem } from "@/content/work";
 
 /**
- * Asset resolution — the repo-level `assets/` folder is the single source of
- * truth for real photography, video and logos. `scripts/sync-assets.mjs`
+ * Asset resolution. The repo-level `assets/` folder is the single source of
+ * truth for real photography and video. `scripts/sync-assets.mjs`
  * (predev/prebuild) mirrors it into `public/assets` and emits the manifest
  * imported here, so resolution is pure data — no runtime/bundled `fs`.
  *
  * Convention (drop a file, it appears; else graded placeholder is kept):
- *   Hero video    assets/videos/hero.{mp4,webm,mov}
- *   Hero poster   assets/images/hero.{avif,webp,jpg,png}
+ *   Hero video    assets/videos/hero.{mp4,webm,mov} + assets/images/hero.{…}
+ *   Reach reel    assets/videos/reach.{…} + assets/images/reach.{…}
  *   Portrait      assets/images/portrait.{…}
- *   Work still    assets/images/work/<work-id>.{…}
+ *   Masthead mark assets/images/logo.{svg,webp,png,…}
  *   Work film     assets/videos/work/<work-id>.{mp4,webm,mov}
- *   Brand logos   assets/logos/*.{svg,png,webp}
+ *   Work preview  assets/videos/work/<work-id>-preview.{…}  (optional)
+ *   Work cover    assets/images/work/<work-id>-cover.{…}
  *
  * Run `npm run build` after changing assets (home is statically prerendered).
  */
 
 const IMG_EXTS = ["avif", "webp", "jpg", "jpeg", "png"];
 const VIDEO_EXTS = ["mp4", "webm", "mov", "m4v"];
-const LOGO_EXTS = ["svg", "webp", "png", "jpg", "jpeg"];
 
 const PRESENT = new Set(ASSET_FILES);
 
@@ -36,6 +36,11 @@ function firstUrl(dir: string, base: string, exts: string[]): string | null {
 }
 
 export const heroVideo = () => firstUrl("videos", "hero", VIDEO_EXTS);
+
+/** Opening still — the film's own first frame, exported to assets/images/hero.{…}.
+ *  It is what the hero shows before (and instead of) the reel: the video is 1.9MB
+ *  and the section is otherwise an empty gradient until it lands. Same
+ *  video + poster pairing as the reach reel below. */
 export const heroPoster = () => firstUrl("images", "hero", IMG_EXTS);
 
 /** Reach section reel — a 9:16 clip beside the audience metrics.
@@ -55,6 +60,18 @@ const workImage = (id: string) =>
   firstUrl("images/work", id, IMG_EXTS) ?? firstUrl("images", id, IMG_EXTS);
 const workVideo = (id: string) =>
   firstUrl("videos/work", id, VIDEO_EXTS) ?? firstUrl("videos", id, VIDEO_EXTS);
+/**
+ * Short, small loop for the card preview — assets/videos/work/<id>-preview.{…}.
+ *
+ * The full films are 8–12MB, which is the right weight for the theater and
+ * the wrong weight for a card that arms itself as you scroll past it on a
+ * phone. A preview is a few seconds of the same reel at a fraction of the
+ * size; where one is missing the card falls back to the full film, so the
+ * behaviour degrades rather than disappearing.
+ */
+const workPreview = (id: string) =>
+  firstUrl("videos/work", `${id}-preview`, VIDEO_EXTS);
+
 /** Branded 9:16 cover overlay — assets/images/work/<id>-cover.{…}. Transparent
  *  art that sits over the card's gradient as the resting state (the reel plays
  *  on top on hover / in view). */
@@ -63,34 +80,22 @@ const workCover = (id: string) => firstUrl("images/work", `${id}-cover`, IMG_EXT
 export type ResolvedWorkItem = WorkItem & {
   imageUrl: string | null;
   videoUrl: string | null;
+  /** What the card plays. The full film when no preview cut exists. */
+  previewUrl: string | null;
   coverUrl: string | null;
 };
 
 /** Work items augmented with resolved image/video URLs (if present). */
 export function resolveWorkItems(): ResolvedWorkItem[] {
-  return workItems.map((item) => ({
-    ...item,
-    imageUrl: workImage(item.id),
-    videoUrl: workVideo(item.id),
-    coverUrl: workCover(item.id),
-  }));
-}
-
-export type BrandLogo = { src: string; name: string };
-
-/** Every image in assets/logos, alphabetized; filename → readable name. */
-export function brandLogos(): BrandLogo[] {
-  return ASSET_FILES.filter(
-    (f) =>
-      f.startsWith("logos/") &&
-      LOGO_EXTS.includes(f.split(".").pop()?.toLowerCase() ?? ""),
-  ).map((f) => {
-    const base = f.slice("logos/".length).replace(/\.[^.]+$/, "");
+  return workItems.map((item) => {
+    const videoUrl = workVideo(item.id);
     return {
-      src: `/assets/${f}`,
-      name: base
-        .replace(/[-_]+/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase()),
+      ...item,
+      imageUrl: workImage(item.id),
+      videoUrl,
+      previewUrl: workPreview(item.id) ?? videoUrl,
+      coverUrl: workCover(item.id),
     };
   });
 }
+

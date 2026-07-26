@@ -1,5 +1,10 @@
 # Information Architecture — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> **Partly superseded.** The spine (hero, work, reach, practice, profile, contact) survives, but sections were renamed, merged or dropped in the rebuild. See the as-built page order below.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to [`brief.md`](brief.md). Defines the structure, ordering, flow, and content hierarchy of the site — plus low-fidelity wireframes and the mobile adaptation strategy. Every decision is engineered around the brief's **15-second test** and the single primary conversion: an inbound contact from a hiring decision-maker.
 
 ---

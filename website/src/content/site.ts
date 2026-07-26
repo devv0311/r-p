@@ -23,6 +23,8 @@ export type Metric = {
   sub?: string;
   /** show only in the Reach section, not the hero ledger */
   reachOnly?: boolean;
+  /** compressed label for the credits band, where the full one won't fit */
+  short?: string;
 };
 export type Fact = { label: string; value: string };
 
@@ -47,7 +49,7 @@ export const site = {
   positioning: "Luxury real estate, made cinematic.",
 
   // Metadata proof-line — exact, verified numbers only.
-  proofLine: "88K YouTube subscribers • 47.7K Instagram followers",
+  proofLine: "88K YouTube subscribers • 47.3K Instagram followers",
 
   // Relocation — surfaced in About/Contact/Footer only. Never the identity.
   availability: {
@@ -57,7 +59,8 @@ export const site = {
 
   // About — the story, plus a verified fact ledger (résumé-sourced).
   about: {
-    heading: "From real estate floors to the lens.",
+    // Split for the masked title rise, same convention as the hero.
+    headingLines: ["From real estate", "floors to the lens."],
     paragraphs: [
       "I started in my family's real estate business, learning what makes a buyer fall for a home long before I picked up a camera.",
       "That instinct drives everything I shoot. Every audience I run, I grew myself, and I turn properties into films people don't scroll past.",
@@ -81,9 +84,9 @@ export const site = {
 
   nav: [
     { label: "Work", href: "#work" },
-    { label: "Reach", href: "#impact" },
-    { label: "Practice", href: "#services" },
-    { label: "About", href: "#about" },
+    { label: "Reach", href: "#reach" },
+    { label: "Practice", href: "#practice" },
+    { label: "Profile", href: "#profile" },
     { label: "Contact", href: "#contact" },
   ] satisfies NavItem[],
 
@@ -119,19 +122,21 @@ export const site = {
     {
       value: "88K",
       label: "YouTube subscribers",
+      short: "YouTube",
       href: "https://www.youtube.com/@RahulJakharVlogs",
     },
     {
-      value: "47.7K",
+      value: "47.3K",
       label: "Instagram followers",
+      short: "Instagram",
       href: "https://www.instagram.com/rahuljakhar09/",
     },
-    { value: "1.6M+", label: "Monthly reach" },
+    { value: "2.1M+", label: "Monthly reach", short: "monthly reach" },
     {
-      value: "700K+",
+      value: "870K+",
       label: "Real estate page reach",
       href: "https://www.instagram.com/realtybyrahul/",
-      sub: "950+ followers · account started 3 months ago",
+      sub: "1k+ followers · account started 3 months ago",
       reachOnly: true,
     },
   ] satisfies Metric[],
@@ -139,11 +144,6 @@ export const site = {
   cta: {
     primary: { label: "Get in touch", href: "#contact" },
   },
-
-  // Modular, content-gated slots. Empty = section hidden.
-  featuredVideo: null as null | { youtubeId: string; title: string; note: string },
-  brands: [] as string[],
-  testimonials: [] as { quote: string; name: string; role: string }[],
 } as const;
 
 export type Site = typeof site;

@@ -1,5 +1,10 @@
 # Creative Direction — Rahul Jakhar Portfolio
 
+> [!NOTE]
+> **Phase-3 planning document, written before the site was built.**
+> **Superseded.** The site was rebuilt on a different direction: a cool near-black room with a single warm sodium accent, and a scroll-pinned filmstrip as the signature. The three directions here are kept for the reasoning, not as a description of the site.
+> For what actually shipped, see [`as-built.md`](as-built.md).
+
 > Companion to [`brief.md`](brief.md) and [`information-architecture.md`](information-architecture.md). Presents **three genuinely distinct creative directions** — different *concepts*, not recolors of one idea — then recommends one with rationale. Each direction is evaluated against the brief's spine: the **15-second test**, **hiring conversion**, **editorial restraint**, **cinematic dark (black/white/gold)**, and **future-proofing the personal brand**.
 
 ---

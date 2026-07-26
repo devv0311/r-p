@@ -2,8 +2,9 @@
 
 Single-page portfolio for **Rahul Jakhar**, luxury real estate content
 creator. Next.js (App Router) + Tailwind CSS 4, statically prerendered,
-dark-first editorial design. The design rationale lives in the repo-level
-[`docs/`](../docs) folder.
+dark-first editorial design. How the built system fits together is in
+[`docs/as-built.md`](../docs/as-built.md); the rest of `docs/` is pre-build
+planning.
 
 ## Getting started
 

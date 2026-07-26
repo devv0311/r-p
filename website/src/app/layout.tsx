@@ -1,35 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { site } from "@/content/site";
 import { Analytics } from "@vercel/analytics/next";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/chrome/Header";
+import { Footer } from "@/components/chrome/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
 /**
- * Type system — the carrier of the design (three voices):
- *  Fraunces  — editorial display serif (headlines, statements, numerals)
- *  Geist     — quiet humanist sans (body, UI)
- *  Geist Mono — meta voice (kickers, indices, data labels)
+ * Three voices.
+ *
+ *  Newsreader   — display. Bodoni was replaced here: a didone's
+ *                 hairlines thin out badly on a dark background and
+ *                 cost real legibility at the mid sizes this page
+ *                 leans on (card titles, the profile lede, the fact
+ *                 ledger). Newsreader keeps the editorial, cinematic
+ *                 register and a genuinely elegant italic, but with
+ *                 sturdier strokes and an optical-size axis tuned for
+ *                 screens.
+ *  Archivo      — body and UI. A quiet grotesque that sits under a
+ *                 serif without competing with it.
+ *  JetBrains Mono — data. Metrics, labels, specs.
  */
-const fraunces = Fraunces({
+const newsreader = Newsreader({
   subsets: ["latin"],
   style: ["normal", "italic"],
   axes: ["opsz"],
-  variable: "--font-fraunces",
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const archivo = Archivo({
   subsets: ["latin"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
+  variable: "--font-jetbrains",
   display: "swap",
 });
 
@@ -38,10 +48,10 @@ const SITE_URL = site.url; // env-driven (NEXT_PUBLIC_SITE_URL)
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
+    default: `${site.name} | ${site.role}`,
+    template: `%s | ${site.name}`,
   },
-  description: `${site.name} — cinematic content for luxury real estate. Property films, personal branding, and short-form storytelling that builds audiences and drives enquiries. ${site.proofLine}.`,
+  description: `${site.name}, cinematic content for luxury real estate. Property films, personal branding, and short-form storytelling that builds audiences and drives enquiries. ${site.proofLine}.`,
   applicationName: site.name,
   authors: [{ name: site.name }],
   creator: site.name,
@@ -55,7 +65,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: `${site.positioning} ${site.proofLine}.`,
     siteName: site.name,
     url: SITE_URL,
@@ -63,14 +73,14 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} | ${site.role}`,
     description: `${site.positioning} ${site.proofLine}.`,
   },
   robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
+  themeColor: "#08080a",
   colorScheme: "dark",
 };
 
@@ -80,17 +90,19 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      // The pre-paint inline script below adds `.js` before hydration, so
-      // React must not compare the server/client class lists.
-      suppressHydrationWarning
-      className={`${fraunces.variable} ${geistSans.variable} ${geistMono.variable}`}
+      className={`${newsreader.variable} ${archivo.variable} ${jetbrains.variable}`}
     >
       <head>
-        {/* Mark JS-enabled before paint so reveal hidden-states only apply
-            when JS can reveal them (progressive enhancement, no FOUC). */}
-        <script
+        {/* Motion serialises its hidden `initial` state into the SSR
+            HTML, which means every reveal on the page would stay at
+            opacity 0 forever if JS never runs. This restores them, and
+            hands scrolling back to the browser. */}
+        {/* Static literal — no interpolation, no user input. */}
+        <noscript
           dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js');",
+            __html:
+              "<style>[data-anim]{opacity:1!important;transform:none!important}" +
+              "html{scroll-behavior:smooth}</style>",
           }}
         />
       </head>
@@ -98,12 +110,14 @@ export default function RootLayout({
         <a href="#main" className="skip-link">
           Skip to content
         </a>
+        <div className="horizon" aria-hidden="true" />
         <div className="grain" aria-hidden="true" />
         <JsonLd />
+        <SmoothScroll />
         <Header />
         <main id="main">{children}</main>
         <Footer />
-        {/* Privacy-respecting, cookieless analytics (active when deployed on Vercel) */}
+        {/* Privacy-respecting, cookieless analytics (active on Vercel) */}
         <Analytics />
       </body>
     </html>
