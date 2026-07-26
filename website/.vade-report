@@ -1,0 +1,41 @@
+Implemented Vercel Speed Insights for the Next.js project.
+
+INSTALLATION STEPS COMPLETED:
+1. ✅ Fetched latest installation instructions from official Vercel documentation (https://vercel.com/docs/speed-insights/quickstart)
+2. ✅ Identified framework: Next.js v16.2.10 with App Router pattern
+3. ✅ Installed @vercel/speed-insights package using npm
+4. ✅ Added SpeedInsights component to the root layout following Next.js App Router best practices
+5. ✅ Verified build completes successfully
+6. ✅ Ran linter with no errors introduced
+7. ✅ Updated package-lock.json to reflect new dependency
+
+FILES MODIFIED:
+- website/package.json - Added @vercel/speed-insights dependency
+- website/package-lock.json - Updated lockfile with new dependency resolution
+- website/src/app/layout.tsx - Added SpeedInsights import and component
+
+IMPLEMENTATION DETAILS:
+Following the official Vercel documentation for Next.js App Router (v13.5+):
+- Imported SpeedInsights from '@vercel/speed-insights/next'
+- Placed the <SpeedInsights /> component in the root layout.tsx file
+- Positioned it after the Analytics component in the <body> section
+- No additional configuration required; component works with default settings
+
+The SpeedInsights component will:
+- Automatically track Web Vitals metrics (LCP, FID, CLS, TTFB, INP)
+- Send performance data to Vercel dashboard when deployed
+- Work alongside existing Analytics integration without conflicts
+- Respect privacy with cookieless tracking
+
+VERIFICATION:
+- Build: ✅ Successfully compiled with no errors
+- Linter: ✅ Passed with no warnings or errors
+- Type checking: ✅ TypeScript validation passed
+
+NEXT STEPS:
+After deploying to Vercel, Speed Insights needs to be enabled in the Vercel dashboard:
+1. Navigate to the Vercel dashboard
+2. Select Speed Insights from the sidebar
+3. Choose the project
+4. Click the Enable button
+5. Performance metrics will appear in the dashboard within a few days after users visit the site
