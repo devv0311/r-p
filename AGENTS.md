@@ -1,0 +1,15 @@
+# Realty by Rahul — agent instructions
+
+## Start here
+1. Read `PROJECT_STATUS.md` for active scope, verification and next action. Check `git status --short --branch`, remote HEAD and branch status; never assume local `main` or a historical feature branch is current.
+2. Read `PRODUCT.md`, `README.md`, `docs/as-built.md` and task-relevant `docs/decisions/` entries. `docs/research.md` and `docs/education-platform.md` are Phase 1 recommendations; custom-build was approved, detailed implementation/provider choices are still proposed. See `docs/phase-2-design.md` and status of independent design review. Read `docs/roadmap.md` for historical portfolio planning only.
+3. For changes in `website/`, obey its nested `AGENTS.md` (`CLAUDE.md` references it); inspect the installed Next.js docs before coding. Run `npm ci`, `npm run sync-assets`, then validation.
+4. Read private, local-only `docs/*.local.md` only when authorized and available; do not infer missing business decisions. The GitHub repo is public: no commercial strategy drafts, secrets, identities, customer/student records, private media, production data, raw agent logs or security exploit details may be published. Check visibility again before publishing.
+
+## Engineering and product rules
+- Preserve the current portfolio, authentic media, existing URLs, accessibility and reduced motion. Add functionality incrementally; do not replace the current visual system wholesale. No made-up credentials, outcomes, metrics, reviews, salary/job/visa guarantees or licensed advice.
+- Keep the existing Next.js app unless an approved decision establishes a better architecture. Prefer mature managed services, a relational data model and a minimal number of providers. Server-side data-access checks plus database permissions are required for private data. Hosted/tokenized checkout, verified idempotent webhooks, and server-verified enrolment; never grant access from a browser success event.
+- Use placeholder-only environment templates. Production/staging credentials and data are isolated. Private course files never belong under `public/` or Git. No live charges, account creation, spend, production merge or deploy without owner approval.
+- Use scoped changes, tests and code review. Validate clean clone setup, lint, typecheck, build, unit/integration tests, accessibility, mobile UI and critical payment/auth flows as applicable. Report unexecuted checks explicitly.
+- Preserve uncommitted work. Use normal Git commands; no force pushes or history rewrites. Begin from verified latest default branch on a scoped feature branch; keep production stable. Commit/push reviewed, public-safe milestones only, verify remote sync. No publishing draft internal strategy/security findings to this public repository.
+- At milestones update `PROJECT_STATUS.md`, relevant decisions and `docs/development-log.md`. Proposed ≠ approved ≠ implemented ≠ verified. Ask only for material business, architecture, financial, legal or irreversible decisions. Continue unrelated safe work when blocked.

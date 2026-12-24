@@ -41,3 +41,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+
+# Private planning, owner decisions and unpublished findings (public repository)
+docs/*.local.md
+docs/*.local.patch
+docs/*.local.html
+docs/*.local.zip

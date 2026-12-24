@@ -3,10 +3,6 @@ import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
 import { site } from "@/content/site";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { Header } from "@/components/chrome/Header";
-import { Footer } from "@/components/chrome/Footer";
-import { JsonLd } from "@/components/seo/JsonLd";
-import { SmoothScroll } from "@/components/providers/SmoothScroll";
 import "./globals.css";
 
 /**
@@ -108,16 +104,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <div className="horizon" aria-hidden="true" />
-        <div className="grain" aria-hidden="true" />
-        <JsonLd />
-        <SmoothScroll />
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
+        {children}
         {/* Privacy-respecting, cookieless analytics (active on Vercel) */}
         <Analytics />
         <SpeedInsights />

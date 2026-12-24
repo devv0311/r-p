@@ -48,3 +48,6 @@ next-env.d.ts
 
 # Résumé synced from repo-level resume/ folder
 /public/Rahul-Jakhar-CV.pdf
+
+# Retained synthetic native Supabase fixtures, logs, local CLI and credentials
+/.academy-local-stacks/

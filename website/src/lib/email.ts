@@ -5,8 +5,7 @@ import { site } from "@/content/site";
  *
  * Uses Resend's REST API directly (no SDK — keeps the bundle lean). Configure
  * with env vars (see .env.example):
- *   CONTACT_PROVIDER_API_KEY  — Resend API key. Without it, submissions are
- *                               logged and accepted (dev/UX flow stays testable).
+ *   CONTACT_PROVIDER_API_KEY  — Resend API key. Without it, delivery fails closed.
  *   CONTACT_TO_EMAIL          — destination inbox (defaults to site.contactEmail)
  *   CONTACT_FROM_EMAIL        — verified sender; onboarding@resend.dev works for
  *                               testing until a domain is verified.
@@ -30,18 +29,15 @@ export async function sendContactEmail(
     "Rahul Jakhar Portfolio <onboarding@resend.dev>";
 
   if (!apiKey) {
-    console.info("[contact] no email provider configured; would deliver to", to, {
-      name: data.name,
-      company: data.company || "—",
-      email: data.email,
-      message: data.message.slice(0, 80) + (data.message.length > 80 ? "…" : ""),
-    });
-    return { ok: true };
+    console.info("[contact] email provider not configured");
+    return { ok: false, error: "not_configured" };
   }
 
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
+      signal: AbortSignal.timeout(10000),
+      redirect: "error",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
@@ -62,13 +58,12 @@ export async function sendContactEmail(
     });
 
     if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      console.error("[contact] provider error", res.status, detail);
+      console.error("[contact] provider error", res.status);
       return { ok: false, error: "send_failed" };
     }
     return { ok: true };
-  } catch (err) {
-    console.error("[contact] send exception", err);
+  } catch {
+    console.error("[contact] send exception");
     return { ok: false, error: "send_exception" };
   }
 }
