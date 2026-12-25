@@ -1,34 +1,569 @@
 "use client";
-import Image from "next/image";
+import { useState, useRef, type ReactNode } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { demoModules, demoLessons, useDemo } from "./DemoProvider";
+import { demoUrl as url } from "@/lib/academy/demo-screens";
+import { course, lessons } from "./field-content";
+import { useDemo } from "./DemoProvider";
+import {
+  About,
+  Contact,
+  Course,
+  DispatchCourses,
+  DispatchHome,
+  Policy,
+  Project,
+  Work,
+} from "./FieldPublic";
+import { type DemoScreen } from "@/lib/academy/demo-screens";
+import { Studio, Operations } from "./StudioPreview";
 
-import { demoScreens, type DemoScreen } from "@/lib/academy/demo-screens";
-const labels:Record<DemoScreen,string>={home:"Home",course:"Course",checkout:"Checkout",dashboard:"Dashboard",lesson:"Lesson",admin:"Admin",auth:"Sign-in",return:"Return",launch:"Prelaunch",account:"Account"};
-const href=(screen:DemoScreen)=>`/academy/demo${screen==="home"?"":"/"+screen}`;
-const title="Property film: from brief to final cut";
-const pictures={hero:"/assets/images/academy/hero-dusk.jpg",cover:"/assets/images/academy/interior.jpg",detail:"/assets/images/academy/arrival.jpg"};
-function Still({kind,alt}:{kind:keyof typeof pictures;alt:string}){return <Image src={pictures[kind]} width={1200} height={676} alt={alt} unoptimized/>}
-function Btn({to,children,secondary=false}:{to:string;children:React.ReactNode;secondary?:boolean}){return <Link className={`ac-button ${secondary?"ac-secondary":"ac-primary"}`} href={to}>{children}</Link>}
-function Banner({children}:{children:React.ReactNode}){return <div className="ac-demo-banner">{children}</div>}
-function Progress({value}:{value:number}){return <div className="ac-progress" role="progressbar" aria-label="Example course completion" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}><i style={{width:`${value}%`}}/></div>}
-function DemoHero(){return <section className="ac-wrap ac-demo-content"><Banner>Private design preview · Sample course only; not an offer or confirmed content.</Banner><div className="ac-hero"><div className="ac-hero-copy"><span className="ac-kicker">Education by Realty by Rahul</span><h1 className="ac-display">Build the craft.<br/>Make your next move.</h1><p>A practical, creator-led academy concept. Real course choices stay open until approved.</p><div className="ac-actions"><Btn to={href("course")}>Explore sample course</Btn><Btn to={`${href("lesson")}?mode=preview`} secondary>View sample lesson</Btn></div></div><figure className="ac-hero-image"><Still kind="hero" alt="Portfolio film still overlooking the city"/><figcaption><span className="ac-display">The work is the proof.</span><small>Existing portfolio still</small></figcaption></figure></div><div className="ac-section"><div className="ac-section-head"><h2 className="ac-display">Learn by making.</h2><p>The first course is undecided. This example demonstrates how a course could be presented.</p></div><div className="ac-continue"><Still kind="cover" alt="Architectural portfolio still"/><div><span className="ac-kicker">Sample course</span><h2>{title}</h2><p>Follow an example creative workflow, from planning to delivery.</p><Btn to={href("course")}>View course design</Btn></div></div></div></section>}
-function Course(){return <section className="ac-wrap ac-demo-content ac-demo-dock-page"><Link href={href("home")} className="ac-textlink">← Design home</Link><div className="ac-detailgrid"><article><span className="ac-kicker">Illustrative curriculum</span><h1 className="ac-display">Property film:<br/>from brief to final cut</h1><p className="ac-lede">Create a purposeful property video, from understanding the brief to producing a finished sequence.</p><figure className="ac-example-img"><Still kind="detail" alt="Existing campaign film still"/><div className="ac-overlay"><Btn to={`${href("lesson")}?mode=preview`} secondary>▶ Preview sample lesson</Btn></div></figure><h2 className="ac-display ac-section-title">What you could make</h2><div className="ac-box"><p>A shoot plan and shot list · A short edited property film · A repeatable delivery checklist.</p></div><h2 className="ac-display ac-section-title">Curriculum</h2>{demoModules.map((m,i)=><details key={m.title} className="ac-module" open={i===0}><summary><span className="ac-data">0{i+1}</span>{m.title}<span>2 lessons</span></summary>{m.lessons.map((l,j)=><div className="ac-lesson-row" key={l.title}><span>{i===0&&j===0?<Link className="ac-textlink" href={`${href("lesson")}?mode=preview`}>{l.title} <small className="ac-accent">Preview</small></Link>:l.title}</span><span className="ac-data">{l.duration}</span></div>)}</details>)}<h2 className="ac-display ac-section-title">Before you start</h2><p>Example requirements: a phone or camera and suitable editing tools. Language, equipment and lesson details need approval.</p><h2 className="ac-display ac-section-title">Your instructor</h2><p>Rahul Jakhar’s creative portfolio is professional evidence. No unverified learner outcomes are claimed.</p><Link className="ac-textlink" href="/academy#about">Meet Rahul</Link><h2 className="ac-display ac-section-title">Frequently asked questions</h2><details className="ac-module"><summary>When is it available?</summary><p>No course is published yet.</p></details><details className="ac-module"><summary>How long can I access it?</summary><p>Access terms and refund policy are not selected.</p></details></article><aside className="ac-purchase"><span className="ac-kicker">Course concept</span><h2 className="ac-display">Price not set</h2><p>Sample format: self-paced</p><div className="ac-receipt"><div><span>Duration</span><span className="ac-data">56 min · 6 lessons</span></div><div><span>Access / refund</span><span>Pending</span></div><div><span>Availability</span><span>Not published</span></div></div><Btn to={href("checkout")}>View checkout design</Btn><Btn to={`${href("lesson")}?mode=preview`} secondary>Preview lesson</Btn><p className="ac-small">No enrolment or payment is possible.</p></aside></div><div className="ac-demo-dock"><div><strong>Course concept</strong><p className="ac-small">Price not set</p></div><Btn to={href("checkout")}>Checkout preview</Btn></div></section>}
-function Checkout(){return <section className="ac-wrap ac-demo-content"><Link className="ac-textlink" href={href("course")}>← Course</Link><div className="ac-grid2"><article><span className="ac-kicker">Checkout layout · Example</span><h1 className="ac-display">You’re one step away.</h1><div className="ac-box"><h2>Account</h2><p>A real order must be linked to a verified account.</p><div className="ac-field"><label htmlFor="demo-checkout-email">Example account</label><input id="demo-checkout-email" value="student@example.test" readOnly/></div><Link href={href("auth")} className="ac-textlink">Sign in or switch account →</Link><h2>Payment</h2><Banner>Merchant, currency, price, tax and refund terms are undecided. Payment is disabled.</Banner><button className="ac-button" disabled>Continue to secure payment</button></div><p className="ac-small">No card information is collected here.</p></article><aside className="ac-box"><h2>Order summary</h2><Still kind="cover" alt="Illustrative course cover"/><h3>{title}</h3><div className="ac-receipt">{["Course price","Currency","GST / VAT","Seller entity","Access duration","Total"].map(k=><div key={k}><span>{k}</span><strong>Not set</strong></div>)}</div><Link href={href("account")} className="ac-textlink">Access, terms and support</Link><Btn to={href("return")} secondary>View payment return states</Btn></aside></div></section>}
-function Dashboard(){const demo=useDemo();const [state,setState]=useState("active");const percent=Math.round(demo.completed.length/6*100);return <section className="ac-wrap ac-demo-content"><div className="ac-grid2"><div><span className="ac-kicker">Example account</span><h1 className="ac-display">Welcome back.</h1><p>Pick up where you left off.</p></div><div className="ac-field"><label htmlFor="demo-learner-state">Demonstrate learner state</label><select id="demo-learner-state" value={state} onChange={e=>setState(e.target.value)}><option value="active">In progress</option><option value="empty">No courses</option><option value="complete">Completed</option><option value="expired">Access expired</option></select></div></div>{state==="active"?<><article className="ac-continue"><Still kind="cover" alt="Sample course cover"/><div><span className="ac-kicker">Continue learning</span><h2>{demoLessons[demo.current].title}</h2><p>{title}</p><Progress value={percent}/><div className="ac-data">{demo.completed.length} of 6 complete · {percent}%</div><Btn to={href("lesson")}>Resume lesson</Btn></div></article><h2 className="ac-display ac-section-title">Your library</h2><div className="ac-box"><h3>{title}</h3><p>{demo.completed.length}/6 sample lessons completed.</p><Btn to={href("lesson")} secondary>Open course</Btn></div></>:<div className="ac-empty" style={{marginTop:28}}><div><h2 className="ac-display">{state==="empty"?"Your library is waiting":state==="complete"?"Course complete (example)":"Course access has expired"}</h2><p>{state==="empty"?"No example courses have been purchased.":state==="complete"?"Availability after completion depends on approved terms.":"Support and renewal availability depend on approved terms."}</p><Btn to={state==="complete"?href("lesson"):state==="expired"?href("account"):href("course")}>{state==="complete"?"Review example lesson":state==="expired"?"View support":"Explore courses"}</Btn></div></div>}<nav className="ac-learner-tools">{["Account & settings","Orders & receipts","Learner support"].map(x=><Link key={x} href={href("account")}>{x}</Link>)}</nav></section>}
-function Lesson({preview}:{preview:boolean}){const demo=useDemo();const [player,setPlayer]=useState("ready");const [notice,setNotice]=useState("");const index=preview?0:demo.current;const l=demoLessons[index];const isDone=demo.completed.includes(index);return <div className="ac-wrap ac-demo-content"><div className="ac-actions"><Link className="ac-textlink" href={preview?href("course"):href("dashboard")}>← {preview?"Course":"Dashboard"}</Link><Link className="ac-textlink ac-mobile-outline" href="#demo-outline">Course outline ↓</Link></div><div className="ac-lesson-layout"><aside className="ac-outline" aria-label="Course outline" id="demo-outline"><strong>{title}</strong>{preview?<p>Sample preview · 5 locked lessons</p>:<><Progress value={Math.round(demo.completed.length/6*100)}/><span className="ac-data">{demo.completed.length} of 6 complete</span></>}{demoModules.map((m,i)=><details key={m.title} open={Math.floor(index/2)===i}><summary>0{i+1} &nbsp; {m.title}</summary>{m.lessons.map((lesson,j)=>{const n=i*2+j;return <button key={lesson.title} disabled={preview&&n>0} className={n===index?"active":""} aria-current={n===index?"step":undefined} onClick={()=>demo.setCurrent(n)}><span>{preview&&n>0?"🔒":n===index?"▶":demo.completed.includes(n)?"✓":"○"}</span>{lesson.title}<span className="ac-data">{lesson.duration}</span></button>})}</details>)}<a href="#demo-lesson" className="ac-textlink ac-mobile-outline">↑ Back to lesson</a></aside><article className="ac-lesson-main" id="demo-lesson"><span className="ac-data">{preview?"Sample preview":`Lesson ${index+1} of 6 · Example`}</span><h1 className="ac-display">{l.title}</h1>{preview&&<Banner>Preview only. No course video, purchase or real progress is loaded.</Banner>}<div className="ac-field" style={{marginTop:16}}><label htmlFor="demo-player-state">Demonstrate player state</label><select id="demo-player-state" value={player} onChange={e=>setPlayer(e.target.value)}><option value="ready">Poster ready</option><option value="loading">Loading</option><option value="error">Playback error</option><option value="expired">Access expired</option></select></div><figure className="ac-example-img"><Still kind="hero" alt="Existing portfolio poster, not a course video"/><div className="ac-overlay">{player==="ready"?<button className="ac-button" onClick={()=>setNotice("Poster only. No course video is connected.")}>▶ Preview player</button>:<div className="ac-box"><strong>{player==="loading"?"Preparing the video…":player==="error"?"Playback could not start":"Playback access expired"}</strong>{player!=="loading"&&<button className="ac-button ac-secondary" onClick={()=>setPlayer("ready")}>Retry example</button>}</div>}</div></figure><p className="ac-small">{l.duration} · Illustrative player</p><details className="ac-module"><summary>Transcript & captions</summary><p>Captions and transcripts are required for approved course videos. No actual transcript of the portfolio image is represented.</p></details><h2 className="ac-display ac-section-title">About this lesson</h2><p>{l.description}</p><div className="ac-resource"><div><strong>Sample shot-planning worksheet</strong><p className="ac-small">Resource layout only</p></div><button className="ac-textlink" onClick={()=>setNotice("No file is available.")}>Preview state</button></div>{preview?<div className="ac-actions" style={{marginTop:24}}><Btn to={href("course")}>View course details</Btn></div>:<div className="ac-lesson-actions"><button className="ac-button ac-secondary" disabled={index===0} onClick={()=>demo.setCurrent(index-1)}>Previous</button><button className="ac-button ac-primary" disabled={isDone} onClick={()=>{demo.markComplete(index);setNotice("Example progress updated in memory.")}}>{isDone?"Completed ✓":"Mark complete"}</button><button className="ac-button ac-secondary" disabled={index===5} onClick={()=>demo.setCurrent(index+1)}>Next lesson</button></div>}{notice&&<p className="ac-toast" role="status">{notice}</p>}</article></div></div>}
-function Admin(){const [modules,setModules]=useState(demoModules);const [tab,setTab]=useState("Courses");const [notice,setNotice]=useState("");const [name,setName]=useState(title);const [description,setDescription]=useState("Plan, capture and edit a purposeful property video.");function move(i:number,delta:number){const n=i+delta;if(n<0||n>=modules.length)return;const a=[...modules];[a[i],a[n]]=[a[n],a[i]];setModules(a);setNotice("Example module order changed. Nothing saved to a backend.")}
-const menu=["Courses","Students","Orders & refunds","Media","Settings"];
-return <section className="ac-admin"><nav className="ac-admin-nav" aria-label="Example administration">{menu.map(t=><button key={t} aria-current={tab===t?"page":undefined} onClick={()=>setTab(t)}>{t}</button>)}</nav><article className="ac-admin-main"><span className="ac-data">Studio · Demonstration only</span>{tab!=="Courses"?<><h1>{tab}</h1><div className="ac-box"><div className="ac-admin-ops"><table><thead><tr>{(tab==="Orders & refunds"?["Order","Total","Payment","Refund"]:tab==="Students"?["Student","Course","Access"]:tab==="Media"?["Asset","Type","Rights","Readiness"]:["Setting","Status"]).map(c=><th key={c} scope="col">{c}</th>)}</tr></thead><tbody><tr><td colSpan={4}>No real records available</td></tr></tbody></table></div><Banner>All actual administration requires verified staff authorization and an approved backend.</Banner></div><button className="ac-textlink" onClick={()=>setTab("Courses")}>Back to draft</button></>:<><h1>{name||"Untitled draft"}</h1><p>Illustrative draft · No approved product yet</p><span className="ac-draft-pill">Draft · 1 of 5 checks ready</span><div className="ac-actions"><button className="ac-button ac-secondary" onClick={()=>setNotice("Draft example updated in memory only.")}>Save draft</button><button className="ac-button" disabled>Publish</button></div><div className="ac-grid2"><div className="ac-box"><h2>Course details</h2><div className="ac-field"><label htmlFor="demo-title">Course title</label><input id="demo-title" maxLength={160} value={name} onChange={e=>setName(e.target.value)}/></div><div className="ac-field"><label htmlFor="demo-description">Short description</label><textarea id="demo-description" value={description} onChange={e=>setDescription(e.target.value)} rows={3}/></div><div className="ac-field"><label htmlFor="demo-currency">Currency</label><select id="demo-currency" disabled><option>Merchant not decided</option></select></div><h2>Curriculum</h2>{modules.map((m,i)=><div className="ac-admin-module" key={m.title}><div className="ac-admin-module-top"><div><span className="ac-data">0{i+1}</span> <strong>{m.title}</strong><p className="ac-small">2 lessons</p></div><div className="ac-actions"><button className="ac-iconbtn" aria-label={`Move ${m.title} up`} disabled={i===0} onClick={()=>move(i,-1)}>↑</button><button className="ac-iconbtn" aria-label={`Move ${m.title} down`} disabled={i===modules.length-1} onClick={()=>move(i,1)}>↓</button></div></div><details><summary>Manage lessons</summary>{m.lessons.map(l=><div className="ac-lesson-row" key={l.title}><strong>{l.title}</strong><small>Video / captions pending</small></div>)}</details></div>)}</div><aside className="ac-box"><h2>Publish readiness</h2>{["✓ Example title provided","○ Course approval","○ Rights and media checks","○ Price and currency","○ Merchant and terms"].map(x=><p key={x}>{x}</p>)}<Banner>Publishing is intentionally disabled.</Banner><Still kind="cover" alt="Sample cover preview"/></aside></div></>}{notice&&<p role="status" className="ac-toast">{notice}</p>}</article></section>}
-function Auth(){const [verify,setVerify]=useState(false);return <section className="ac-wrap ac-demo-content"><div className="ac-grid2"><figure className="ac-example-img"><Still kind="hero" alt="Dusk portfolio still"/></figure><article><span className="ac-kicker">Account design · Example</span><h1 className="ac-display">Welcome to the academy</h1><p>Authentication method and provider setup are not confirmed.</p><div className="ac-box" style={{marginTop:20}}>{verify?<><Banner>No message or verification code was sent. A real sign-in must use the approved provider.</Banner><Btn to={href("checkout")}>Return to checkout example</Btn><button className="ac-textlink" onClick={()=>setVerify(false)}>Change account example</button></>:<><div className="ac-field"><label htmlFor="demo-auth-email">Example email</label><input id="demo-auth-email" value="student@example.test" readOnly/></div><button className="ac-button ac-primary" onClick={()=>setVerify(true)}>Preview verification step</button></>}</div></article></div></section>}
-function Return(){const [state,setState]=useState("pending");const values:Record<string,[string,string,string,DemoScreen]>={pending:["◷","We’re verifying your payment","Server-side verification is required before access can be granted.","checkout"],paid:["✓","Payment verified (example)","This is a synthetic example, not a real payment or entitlement.","dashboard"],failed:["!","Payment was not completed","No entitlement is granted after a failed or canceled payment.","checkout"],expired:["◷","Order price has expired","Review the current authoritative price before creating another checkout.","checkout"]};const [symbol,heading,copy,dest]=values[state];return <section className="ac-wrap ac-demo-center"><div className="ac-field"><label htmlFor="demo-return">Demonstrate return state</label><select id="demo-return" value={state} onChange={e=>setState(e.target.value)}><option value="pending">Pending verification</option><option value="paid">Verified payment (example)</option><option value="failed">Failed / canceled</option><option value="expired">Price expired</option></select></div><div className="ac-box" style={{marginTop:22}}><span className="ac-status-symbol" aria-hidden="true">{symbol}</span><span className="ac-data">Checkout return · Synthetic state</span><h1 className="ac-display">{heading}</h1><p>{copy}</p><span className="ac-data">DEMO-001 · No payment initiated</span><Btn to={href(dest)}>{dest==="dashboard"?"View example dashboard":"Review checkout design"}</Btn><Link href={href("account")} className="ac-textlink">Need help?</Link></div></section>}
-function Launch(){return <section className="ac-wrap ac-demo-content"><div className="ac-grid2"><article><span className="ac-kicker">Prelaunch state</span><h1 className="ac-display">Something worth learning is taking shape.</h1><p>No course is published. An opt-in update list could be considered after consent and support policy approval.</p><div className="ac-box" style={{marginTop:24}}><Banner>This is not an active waitlist.</Banner><div className="ac-field"><label htmlFor="demo-waitlist">Example email</label><input id="demo-waitlist" value="student@example.test" readOnly/></div><button disabled className="ac-button">Join waitlist (not active)</button></div></article><Still kind="hero" alt="Portfolio film still"/></div></section>}
-function Account(){const [section,setSection]=useState("Profile");const texts:Record<string,string>={Profile:"An actual profile will require a verified identity.",Orders:"No real orders or receipts exist in this example.",Support:"The approved learner support channel and response expectations are not decided.",Terms:"Seller identity, pricing, access duration and course terms remain open.","Privacy & refunds":"Privacy, refund and cancellation policies require jurisdiction and owner review. This mock does not collect or persist personal data."};return <section className="ac-wrap ac-demo-content"><span className="ac-kicker">Example utility views</span><h1 className="ac-display">Account & information</h1><nav className="ac-actions" aria-label="Example account sections">{Object.keys(texts).map(t=><button className={`ac-button ${section===t?"ac-primary":"ac-secondary"}`} key={t} aria-current={section===t?"page":undefined} onClick={()=>setSection(t)}>{t}</button>)}</nav><div className="ac-box" style={{marginTop:24}}><h2>{section}</h2><p>{texts[section]}</p><Btn to={href(section==="Profile"?"auth":section==="Orders"?"checkout":"home")} secondary>View example {section==="Profile"?"sign-in":section==="Orders"?"checkout":"home"}</Btn></div></section>}
-
-export function DemoWorkspace({screen,preview}:{screen:DemoScreen;preview:boolean}){
-  const router=useRouter();const root=useRef<HTMLDivElement>(null);
-  useEffect(()=>{const heading=root.current?.querySelector("h1");if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true})}},[screen]);
-  return <><div className="ac-demo-bar"><div className="ac-wrap"><strong>Development preview · Synthetic data</strong><nav className="ac-demo-nav" aria-label="Design preview screens">{demoScreens.map(s=><Link key={s} href={href(s)} aria-current={screen===s?"page":undefined}>{labels[s]}</Link>)}</nav><select value={screen} aria-label="Choose design preview screen" onChange={e=>router.push(href(e.target.value as DemoScreen))}>{demoScreens.map(s=><option key={s} value={s}>{labels[s]}</option>)}</select></div></div><div className="ac-demo-screen" ref={root}>{screen==="home"?<DemoHero/>:screen==="course"?<Course/>:screen==="checkout"?<Checkout/>:screen==="dashboard"?<Dashboard/>:screen==="lesson"?<Lesson preview={preview}/>:screen==="admin"?<Admin/>:screen==="auth"?<Auth/>:screen==="return"?<Return/>:screen==="launch"?<Launch/>:<Account/>}</div></>;
+function Focus({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="field-wrap field-page field-narrow field-stack">
+      <h1>{title}</h1>
+      <span className="field-pill info">SAMPLE FOR REVIEW ONLY</span>
+      <section className="field-panel field-stack">{children}</section>
+    </div>
+  );
+}
+function Access() {
+  const [code, setCode] = useState(false);
+  const [error, setError] = useState("");
+  return (
+    <Focus title="Sign in to Realty by Rahul">
+      <div className="field-tinted">
+        <h3>Invitation-only access</h3>
+        <p>
+          Public registration is closed. Only invited learners and authorized
+          staff can sign in with a one-time email verification code.
+        </p>
+      </div>
+      <p>
+        Design review only. Use the sample address and code 123456. No emails
+        will be sent.
+      </p>
+      <form
+        className="field-stack"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const data = new FormData(event.currentTarget);
+          if (!code) {
+            if (data.get("email") !== "learner@example.invalid") {
+              setError(
+                "Sign-in could not be started for this address. Public signups are disabled; access is by invitation only.",
+              );
+              return;
+            }
+            setError("");
+            setCode(true);
+          } else if (data.get("code") === "123456") {
+            setError("");
+            setCode(false);
+            event.currentTarget.reset();
+            window.location.assign(url("dashboard"));
+          } else
+            setError(
+              "That verification code is incorrect or expired. Check your latest email or request a new code.",
+            );
+        }}
+      >
+        {code ? (
+          <>
+            <h2>Enter your verification code</h2>
+            <label>
+              6-digit verification code
+              <input
+                inputMode="numeric"
+                pattern="[0-9]{6}"
+                autoComplete="off"
+                name="code"
+                required
+                maxLength={6}
+                placeholder="123456"
+              />
+              <small>You can paste the full 6-digit code directly.</small>
+            </label>
+            <button className="field-btn">Verify and sign in</button>
+            <button
+              type="button"
+              onClick={() => {
+                setCode(false);
+                setError("");
+              }}
+            >
+              Use a different email
+            </button>
+          </>
+        ) : (
+          <>
+            <label>
+              Invited email address
+              <input
+                type="email"
+                name="email"
+                autoComplete="off"
+                required
+                defaultValue="learner@example.invalid"
+              />
+            </label>
+            <button className="field-btn">Send 6-digit code</button>
+          </>
+        )}
+        {error && <p role="alert">{error}</p>}
+      </form>
+      <Link href={url("contact") + "?topic=support"}>
+        Trouble signing in? Contact support
+      </Link>
+    </Focus>
+  );
+}
+function Account() {
+  const [saved, setSaved] = useState(false);
+  const { preferences, setPreferences } = useDemo();
+  return (
+    <Focus title="Account & preferences">
+      <h2>Signed-in details</h2>
+      <div className="field-row">
+        Email <span>learner@example.invalid</span>
+      </div>
+      <div className="field-row">
+        Access type <span>Invited Learner</span>
+      </div>
+      <div className="field-row">
+        Account status <span>Active</span>
+      </div>
+      <Link href={url("auth")}>Sign out</Link>
+      <form
+        className="field-stack"
+        onChange={() => setSaved(false)}
+        onSubmit={(e) => {
+          e.preventDefault();
+          const data = new FormData(e.currentTarget);
+          setPreferences({
+            captions: data.has("captions"),
+            motion: data.has("motion"),
+          });
+          setSaved(true);
+        }}
+      >
+        <h2>Viewing & accessibility preferences</h2>
+        <label className="field-check">
+          <input
+            type="checkbox"
+            name="captions"
+            defaultChecked={preferences.captions}
+          />
+          Always turn captions on when available
+        </label>
+        <label className="field-check">
+          <input
+            type="checkbox"
+            name="motion"
+            defaultChecked={preferences.motion}
+          />
+          Reduce interface motion
+        </label>
+        <label>
+          Interface language
+          <select disabled>
+            <option>English (Current)</option>
+          </select>
+          <small>Future translations will appear here when published.</small>
+        </label>
+        <button className="field-btn">Save preferences</button>
+        {saved && <p role="status">Preferences saved.</p>}
+      </form>
+    </Focus>
+  );
+}
+function Checkout() {
+  return (
+    <Focus title="Review your order">
+      <h2>{course.title}</h2>
+      <p>{course.price}</p>
+      <p>{course.access}</p>
+      <p>
+        Payment details are entered exclusively on our payment partner&apos;s
+        hosted checkout page. This site never collects or stores your card
+        details.
+      </p>
+      <label className="field-check">
+        <input type="checkbox" disabled />I have read the Terms of Use and
+        Refund Policy and understand course access activates only after payment
+        verification.
+      </label>
+      <div className="field-tinted">
+        Checkout is blocked because approved pricing, currency, or policy terms
+        are missing.
+      </div>
+      <button disabled className="field-btn">
+        Continue to hosted checkout
+      </button>
+      <Link href={url("course")}>Cancel and return to course</Link>
+    </Focus>
+  );
+}
+function Result() {
+  const [state, setState] = useState(0);
+  const messages = [
+    [
+      "Confirming payment with server...",
+      "Wait a moment while we verify your payment status. Do not submit another payment.",
+    ],
+    [
+      "Enrolment verified",
+      "Your payment is confirmed and your course is ready in your library.",
+    ],
+    [
+      "Checkout cancelled",
+      "You left hosted checkout before completing payment. No charge was made.",
+    ],
+    [
+      "Payment not completed",
+      "The payment did not succeed and no enrolment was created.",
+    ],
+  ];
+  return (
+    <Focus title={messages[state][0]}>
+      <p>{messages[state][1]}</p>
+      {state === 1 && (
+        <>
+          <Link href={url("dashboard")} className="field-btn">
+            Open course in library
+          </Link>
+          <Link href={url("orders")}>View payment record</Link>
+        </>
+      )}
+      {state > 1 && (
+        <Link className="field-btn alt" href={url("checkout")}>
+          {state === 2 ? "Return to order review" : "Try payment again"}
+        </Link>
+      )}
+      <label>
+        Review payment status
+        <select
+          value={state}
+          onChange={(e) => setState(Number(e.target.value))}
+        >
+          {messages.map(([title], i) => (
+            <option value={i} key={title}>
+              {title}
+            </option>
+          ))}
+        </select>
+      </label>
+    </Focus>
+  );
+}
+function Orders() {
+  return (
+    <div className="field-wrap field-page field-stack field-prose">
+      <h1>Order history</h1>
+      <section className="field-panel field-stack">
+        <span className="field-pill info">
+          PAYMENT RECORD — NOT A TAX INVOICE
+        </span>
+        <h2>{course.title}</h2>
+        <p>{course.price}</p>
+        <p>{course.access}</p>
+        <button className="field-btn alt" onClick={() => window.print()}>
+          Print payment record
+        </button>
+      </section>
+    </div>
+  );
+}
+function Progress() {
+  const { completed } = useDemo();
+  const percent = Math.round((completed.length * 100) / lessons.length);
+  return (
+    <div>
+      <progress
+        className="field-progress"
+        value={completed.length}
+        max={lessons.length}
+        aria-label="Course progress"
+      />
+      <small>
+        {completed.length} of {lessons.length} lessons completed ({percent}%)
+      </small>
+    </div>
+  );
+}
+function Library() {
+  const { current } = useDemo();
+  return (
+    <div className="field-wrap field-page field-stack">
+      <h1>My library</h1>
+      <section className="field-panel field-stack field-saved">
+        <span className="field-label">CONTINUE WHERE YOU LEFT OFF</span>
+        <h2>{course.title}</h2>
+        <h3>{lessons[current].title}</h3>
+        <Progress />
+        <Link href={url("lesson")} className="field-btn">
+          Resume lesson
+        </Link>
+      </section>
+      <div className="field-grid">
+        <article className="field-card">
+          <div className="field-plate field-course">
+            <span className="field-label">Course 01</span>
+            <strong>SAMPLE FOR REVIEW ONLY</strong>
+          </div>
+          <span className="field-pill success">ACTIVE</span>
+          <h3>{course.title}</h3>
+          <Progress />
+          <Link href={url("lesson")}>Continue course</Link>
+        </article>
+      </div>
+    </div>
+  );
+}
+function Lesson({ preview }: { preview: boolean }) {
+  const { current, completed, select, toggle, preferences } = useDemo();
+  const index = preview ? 0 : current;
+  const lesson = lessons[index];
+  const [locked, setLocked] = useState(false);
+  const [time, setTime] = useState("00:00");
+  const [show, setShow] = useState(true);
+  const [captions, setCaptions] = useState(preferences.captions);
+  const [notice, setNotice] = useState("");
+  const drawer = useRef<HTMLDialogElement>(null);
+  function move(n: number) {
+    drawer.current?.close();
+    if (preview && n !== 0) {
+      setLocked(true);
+      return;
+    }
+    setNotice("");
+    setLocked(false);
+    select(n);
+    setTime("00:00");
+  }
+  const outline = (
+    <>
+      <h3>{course.title}</h3>
+      <Progress />
+      {course.modules.map((module, i) => (
+        <details key={module.title} open={Math.floor(index / 3) === i}>
+          <summary>{module.title}</summary>
+          {module.lessons.map((item, j) => {
+            const n = i * 3 + j;
+            return (
+              <button
+                key={item.title}
+                aria-current={n === index ? "step" : undefined}
+                onClick={() => move(n)}
+              >
+                <span>
+                  {completed.includes(n)
+                    ? "✓"
+                    : preview && n > 0
+                      ? "Locked"
+                      : "○"}{" "}
+                  {item.title}
+                </span>
+                <small>{item.duration}</small>
+              </button>
+            );
+          })}
+        </details>
+      ))}
+    </>
+  );
+  const buttons = (
+    <>
+      <button disabled={!index} onClick={() => move(index - 1)}>
+        Previous lesson
+      </button>
+      <button
+        disabled={index === lessons.length - 1}
+        onClick={() => move(index + 1)}
+      >
+        Next lesson
+      </button>
+    </>
+  );
+  return (
+    <div className="field-wrap field-page field-lesson">
+      <aside className="field-outline field-panel">{outline}</aside>
+      <dialog ref={drawer} className="field-dialog" aria-label="Course outline">
+        <button onClick={() => drawer.current?.close()}>Close ×</button>
+        {outline}
+      </dialog>
+      <article className="field-pane field-stack">
+        <div className="field-row">
+          <button
+            className="field-drawer"
+            onClick={() => drawer.current?.showModal()}
+            aria-label="Toggle course outline"
+          >
+            Course outline {index + 1}/{lessons.length}
+          </button>
+          <small>
+            Module 0{1 + Math.floor(index / 3)} · Lesson{" "}
+            {Math.floor(index / 3) + 1}.{(index % 3) + 1}
+          </small>
+          {buttons}
+        </div>
+        {preview && (
+          <div className="field-tinted">
+            Sample lesson preview. Remaining lessons in this course require
+            enrolment.
+          </div>
+        )}
+        {locked ? (
+          <>
+            <h2>Lesson unavailable</h2>
+            <p>Your current account does not hold access to this lesson.</p>
+            <button onClick={() => move(0)}>Open sample lesson</button>
+          </>
+        ) : (
+          <>
+            <h1>{lesson.title}</h1>
+            {lesson.kind === "Video" && (
+              <>
+                <div className="field-video">
+                  <span>Video processing — transcript available below</span>
+                  <small>
+                    {time} / {lesson.duration}
+                  </small>
+                  {captions && index === 0 && (
+                    <p>{course.transcript.find(([t]) => t === time)?.[1]}</p>
+                  )}
+                </div>
+                <div className="field-row">
+                  <button
+                    aria-pressed={captions}
+                    onClick={() => setCaptions(!captions)}
+                  >
+                    Captions
+                  </button>
+                  <button aria-expanded={show} onClick={() => setShow(!show)}>
+                    Lesson transcript
+                  </button>
+                </div>
+              </>
+            )}
+            {index === 0 && (
+              <div className="field-prose field-stack">
+                {show && (
+                  <section>
+                    <h2>Lesson transcript</h2>
+                    <p>
+                      Select any timestamp to jump to that point in the video.
+                    </p>
+                    {course.transcript.map(([t, text]) => (
+                      <button
+                        key={t}
+                        className="field-row"
+                        aria-pressed={time === t}
+                        onClick={() => setTime(t)}
+                      >
+                        <small>{t}</small>
+                        <span>{text}</span>
+                      </button>
+                    ))}
+                  </section>
+                )}
+                <p>{course.lessonText[0]}</p>
+                <p>{course.lessonText[1]}</p>
+                <div className="field-tinted">
+                  <h3>{course.lessonText[2]}</h3>
+                  <ul>
+                    {course.lessonText.slice(3, 6).map((line) => (
+                      <li key={line}>{line}</li>
+                    ))}
+                  </ul>
+                </div>
+                <p>{course.lessonText[6]}</p>
+              </div>
+            )}
+            <div className="field-panel">
+              <h2>Downloadable resources</h2>
+              <p>No downloadable resources attached to this lesson</p>
+            </div>
+            <div className="field-row">
+              {!preview && (
+                <button
+                  className="field-btn"
+                  aria-pressed={completed.includes(index)}
+                  onClick={() => {
+                    toggle(index);
+                    setNotice(
+                      completed.includes(index)
+                        ? "Lesson marked incomplete."
+                        : "Marked lesson complete. Progress is now " +
+                            (completed.length + 1) +
+                            " of " +
+                            lessons.length +
+                            " lessons.",
+                    );
+                  }}
+                >
+                  {completed.includes(index)
+                    ? "Completed"
+                    : "Mark lesson complete"}
+                </button>
+              )}
+              {buttons}
+            </div>
+            <p role="status">{notice}</p>
+          </>
+        )}
+      </article>
+    </div>
+  );
+}
+export function DemoWorkspace({
+  screen,
+  preview,
+  item,
+  topic,
+}: {
+  screen: DemoScreen;
+  preview: boolean;
+  item: number;
+  topic: string;
+}) {
+  switch (screen) {
+    case "home":
+    case "launch":
+      return <DispatchHome review />;
+    case "work":
+      return <Work />;
+    case "project":
+      return <Project index={item} />;
+    case "about":
+      return <About />;
+    case "courses":
+      return <DispatchCourses review />;
+    case "course":
+      return <Course />;
+    case "contact":
+      return <Contact topic={topic} />;
+    case "privacy":
+    case "terms":
+    case "refund":
+    case "accessibility":
+      return <Policy name={screen} />;
+    case "auth":
+      return <Access />;
+    case "account":
+      return <Account />;
+    case "checkout":
+      return <Checkout />;
+    case "return":
+      return <Result />;
+    case "orders":
+      return <Orders />;
+    case "dashboard":
+      return <Library />;
+    case "lesson":
+      return <Lesson preview={preview} />;
+    case "admin":
+      return <Studio />;
+    case "operations":
+      return <Operations />;
+  }
 }

@@ -13,7 +13,7 @@ export default async function SignInPage({searchParams}: {searchParams: Promise<
   if (!error && data.user) redirect(next);
   return <div className="ac-wrap ac-page ac-workspace ac-auth-page">
     <header className="ac-page-head"><p className="ac-kicker">Realty by Rahul / Academy</p>
-      <h1 className="ac-display">Welcome back.</h1><p>Enter your registered email to access your learning workspace.</p></header>
+      <h1 className="ac-display">Sign in to Realty by Rahul</h1><p>Public registration is closed. Only invited learners and authorized staff can sign in with a one-time email verification code.</p></header>
     <SignInForm next={next}/>
   </div>;
 }

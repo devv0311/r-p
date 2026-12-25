@@ -21,7 +21,7 @@ import "./globals.css";
  *  JetBrains Mono — data. Metrics, labels, specs.
  */
 const newsreader = Newsreader({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   style: ["normal", "italic"],
   axes: ["opsz"],
   variable: "--font-newsreader",
@@ -35,7 +35,7 @@ const archivo = Archivo({
 });
 
 const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-jetbrains",
   display: "swap",
 });
@@ -106,8 +106,12 @@ export default function RootLayout({
       <body>
         {children}
         {/* Privacy-respecting, cookieless analytics (active on Vercel) */}
-        <Analytics />
-        <SpeedInsights />
+        {process.env.VERCEL === "1" && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );
