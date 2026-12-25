@@ -110,11 +110,11 @@ export default async function AdminPage({searchParams}: {searchParams: Promise<{
   const reviewState=review?.data && typeof review.data==="object" && ["requested","approved","stale"].includes(review.data.state) ? String(review.data.state) : null;
   const reviewReady=Boolean(checks?.every(check=>check.ready));
   return <div className="ac-wrap ac-page ac-workspace">
-    <header className="ac-page-head"><p className="ac-kicker">Staff workspace</p><h1 className="ac-display">Course studio.</h1>
+    <header className="ac-page-head"><p className="ac-kicker">Server-Gated Authoring · Staff Only</p><h1 className="ac-display">Course Authoring &amp; Media Review</h1>
       <p>Draft editing only. Prepare curriculum and private media; publication and checkout remain locked. Uploads require an authorized provider configuration.</p></header>
     <div className="ac-commerce-actions">{commerceConfig()&&<Link className="ac-button ac-secondary" href="/academy/admin/commerce">Commerce reconciliation</Link>}<form action={signOut}><button className="ac-button ac-secondary">Sign out</button></form></div>
     <div className="ac-studio-grid">
-    <aside className="ac-box ac-studio-sidebar"><h2>Draft courses</h2><Link className="ac-button ac-secondary" href="/academy/admin">New draft</Link>
+    <aside className="ac-box ac-studio-sidebar"><h2>Draft Lessons</h2><Link className="ac-button ac-secondary" href="/academy/admin">New draft</Link>
       {(drafts ?? []).map(draft => <p key={draft.id}><Link href={"/academy/admin?course=" + draft.id}>{draft.title}</Link></p>)}
     </aside>
     <div className="ac-studio-editor"><CourseForm course={course}/>
@@ -128,7 +128,7 @@ export default async function AdminPage({searchParams}: {searchParams: Promise<{
       <p role="status">{reviewState==="requested"?"Review requested — awaiting independent owner review.":reviewState==="approved"?"Reviewed snapshot approved. Publication is still locked.":reviewState==="stale"?"Draft changed after review. A new review is required.":"No review requested yet."}</p>
       <form action={requestReleaseReview}><input type="hidden" name="course" value={course?.id}/>
         <button className="ac-button ac-secondary" disabled={!reviewReady||reviewState==="requested"||reviewState==="approved"}>{reviewState==="stale"?"Request updated review":"Request owner review"}</button></form>
-      <button className="ac-button ac-primary" disabled>Publication disabled</button>
+      <button className="ac-button ac-primary" disabled>Approval Pending</button>
     </section>}
     {course && <section className="ac-box"><h2>Curriculum</h2>
       <form action={saveModule}><input type="hidden" name="course" value={course.id}/>

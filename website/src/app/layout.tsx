@@ -1,112 +1,65 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Newsreader } from "next/font/google";
-import { site } from "@/content/site";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { site } from "@/content/site";
+import { academyConfig } from "@/lib/academy/config";
+import {
+  Navigation,
+  Footer,
+  AudienceProvider,
+} from "@/components/site/Navigation";
 import "./globals.css";
-
-/**
- * Three voices.
- *
- *  Newsreader   — display. Bodoni was replaced here: a didone's
- *                 hairlines thin out badly on a dark background and
- *                 cost real legibility at the mid sizes this page
- *                 leans on (card titles, the profile lede, the fact
- *                 ledger). Newsreader keeps the editorial, cinematic
- *                 register and a genuinely elegant italic, but with
- *                 sturdier strokes and an optical-size axis tuned for
- *                 screens.
- *  Archivo      — body and UI. A quiet grotesque that sits under a
- *                 serif without competing with it.
- *  JetBrains Mono — data. Metrics, labels, specs.
- */
-const newsreader = Newsreader({
-  subsets: ["latin", "latin-ext"],
-  style: ["normal", "italic"],
-  axes: ["opsz"],
-  variable: "--font-newsreader",
-  display: "swap",
-});
-
-const archivo = Archivo({
+const body = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-archivo",
+  variable: "--body",
   display: "swap",
 });
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const SITE_URL = site.url; // env-driven (NEXT_PUBLIC_SITE_URL)
-
-export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: {
-    default: `${site.name} | ${site.role}`,
-    template: `%s | ${site.name}`,
-  },
-  description: `${site.name}, cinematic content for luxury real estate. Property films, personal branding, and short-form storytelling that builds audiences and drives enquiries. ${site.proofLine}.`,
-  applicationName: site.name,
-  authors: [{ name: site.name }],
-  creator: site.name,
-  keywords: [
-    "luxury real estate content creator",
-    "cinematic property films",
-    "real estate videographer",
-    "real estate personal branding",
-    "luxury real estate marketing",
-    "real estate content creator Dubai",
+const display = localFont({
+  src: [
+    { path: "./fonts/clash-semibold.woff2", weight: "600" },
+    { path: "./fonts/clash-bold.woff2", weight: "700" },
   ],
-  openGraph: {
-    type: "website",
-    title: `${site.name} | ${site.role}`,
-    description: `${site.positioning} ${site.proofLine}.`,
-    siteName: site.name,
-    url: SITE_URL,
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} | ${site.role}`,
-    description: `${site.positioning} ${site.proofLine}.`,
-  },
-  robots: { index: true, follow: true },
-};
-
+  variable: "--display",
+  display: "swap",
+});
 export const viewport: Viewport = {
-  themeColor: "#08080a",
-  colorScheme: "dark",
+  themeColor: "#1432ff",
+  colorScheme: "light",
 };
-
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Realty by Rahul | Property storytelling",
+    template: "%s · Realty by Rahul",
+  },
+  description:
+    "Rahul Jakhar’s property media, sales experience and course previews from Gurgaon to Dubai.",
+  robots: academyConfig().demoEnabled
+    ? { index: false, follow: false }
+    : undefined,
+};
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: {
+  children: React.ReactNode;
+}) {
+  const config = academyConfig();
   return (
-    <html
-      lang="en"
-      className={`${newsreader.variable} ${archivo.variable} ${jetbrains.variable}`}
-    >
-      <head>
-        {/* Motion serialises its hidden `initial` state into the SSR
-            HTML, which means every reveal on the page would stay at
-            opacity 0 forever if JS never runs. This restores them, and
-            hands scrolling back to the browser. */}
-        {/* Static literal — no interpolation, no user input. */}
-        <noscript
-          dangerouslySetInnerHTML={{
-            __html:
-              "<style>[data-anim]{opacity:1!important;transform:none!important}" +
-              "html{scroll-behavior:smooth}</style>",
-          }}
-        />
-      </head>
+    <html lang="en" className={body.variable + " " + display.variable}>
       <body>
-        {children}
-        {/* Privacy-respecting, cookieless analytics (active on Vercel) */}
-        {process.env.VERCEL === "1" && (
+        <AudienceProvider>
+          <a className="skip" href="#main">
+            Skip to content
+          </a>
+          <Navigation preview={config.demoEnabled} enabled={config.enabled} />
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
+          <Footer preview={config.demoEnabled} />
+        </AudienceProvider>
+        {process.env.VERCEL === "1" && !config.demoEnabled && (
           <>
             <Analytics />
             <SpeedInsights />

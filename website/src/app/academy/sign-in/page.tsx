@@ -12,8 +12,8 @@ export default async function SignInPage({searchParams}: {searchParams: Promise<
   const { data, error } = await client.auth.getUser();
   if (!error && data.user) redirect(next);
   return <div className="ac-wrap ac-page ac-workspace ac-auth-page">
-    <header className="ac-page-head"><p className="ac-kicker">Realty by Rahul / Academy</p>
-      <h1 className="ac-display">Sign in to Realty by Rahul</h1><p>Public registration is closed. Only invited learners and authorized staff can sign in with a one-time email verification code.</p></header>
+    <header className="ac-page-head"><p className="ac-kicker">Invite-Only Access · Staging Gate</p>
+      <h1 className="ac-display">Sign In to Realty by Rahul</h1><p>Public registration is closed. Only invited learners and authorized staff can sign in with a one-time email verification code.</p></header>
     <SignInForm next={next}/>
   </div>;
 }

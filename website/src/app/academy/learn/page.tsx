@@ -21,10 +21,10 @@ export default async function LearnPage({searchParams}: {searchParams: Promise<{
     if (data) courses.push(data);
   }
   return <div className="ac-wrap ac-page ac-workspace">
-    <header className="ac-page-head"><p className="ac-kicker">Your academy</p><h1 className="ac-display">My library</h1></header>
+    <header className="ac-page-head"><p className="ac-kicker">Learner Workspace</p><h1 className="ac-display">My Learning</h1></header>
     {(await searchParams).signout === "failed" && <p role="alert">Sign-out could not be confirmed. Please retry.</p>}
     <div className="ac-commerce-actions">{commerceConfig()&&<Link className="ac-button ac-secondary" href="/academy/orders">Order history</Link>}<form action={signOut}><button className="ac-button ac-secondary">Sign out</button></form></div>
-    {courses.length === 0 ? <div className="ac-empty"><h2>No active courses yet</h2>
+    {courses.length === 0 ? <div className="ac-empty"><h2>No Approved Courses Active</h2>
       <p>Courses you are invited to or enrol in will appear here.</p><Link className="ac-textlink" href="/academy/courses">Explore courses</Link></div>
       : <div className="ac-grid2">{courses.map(course => <article key={course.id} className="ac-box">
         <h2>{course.title}</h2><p>{course.summary}</p>

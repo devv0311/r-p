@@ -1,26 +1,36 @@
-import { notFound } from "next/navigation";
-import { DemoWorkspace } from "@/components/academy/DemoWorkspace";
-import { demoScreens, type DemoScreen } from "@/lib/academy/demo-screens";
+import { notFound, redirect } from "next/navigation";
 import { academyConfig } from "@/lib/academy/config";
-export default async function DemoPage({
+const routes: Record<string, string> = {
+  home: "/",
+  work: "/portfolio",
+  project: "/portfolio/marina-light",
+  about: "/story",
+  courses: "/courses",
+  course: "/courses/property-reels",
+  contact: "/inquire",
+  privacy: "/policies",
+  terms: "/policies",
+  refund: "/policies",
+  accessibility: "/policies",
+  auth: "/login",
+  account: "/dashboard",
+  dashboard: "/dashboard",
+  lesson: "/sample-lesson",
+  checkout: "/checkout/review",
+  return: "/orders",
+  orders: "/orders",
+  admin: "/ops/authoring",
+  operations: "/ops",
+  launch: "/",
+};
+export default async function LegacyPreview({
   params,
-  searchParams,
 }: {
   params: Promise<{ screen?: string[] }>;
-  searchParams: Promise<{ mode?: string; item?: string; topic?: string }>;
 }) {
-  if (!academyConfig().demoEnabled) notFound();
   const { screen = [] } = await params;
-  const selected = screen[0] ?? "home";
-  if (screen.length > 1 || !demoScreens.includes(selected as DemoScreen))
-    notFound();
-  const q = await searchParams;
-  return (
-    <DemoWorkspace
-      screen={selected as DemoScreen}
-      preview={q.mode === "preview"}
-      item={q.item === "1" ? 1 : q.item === "2" ? 2 : 0}
-      topic={q.topic ?? ""}
-    />
-  );
+  if (!academyConfig().demoEnabled || screen.length > 1) notFound();
+  const key = screen[0] ?? "home";
+  if (!Object.hasOwn(routes, key)) notFound();
+  redirect(routes[key]);
 }
